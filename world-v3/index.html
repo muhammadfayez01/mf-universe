@@ -4,23 +4,155 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>MF UNIVERSE — world v3 slice</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230B0B0E'/%3E%3Ctext x='32' y='43' font-family='Helvetica,Arial,sans-serif' font-size='26' font-weight='600' fill='%23C9A227' text-anchor='middle'%3EMF%3C/text%3E%3C/svg%3E">
+<title>Mohamed Fayez</title>
 <style>
+  @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
   html,body{margin:0;height:100%;background:#08080b;overflow:hidden;touch-action:none;
-    font:14px/1.45 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#F2EAD8}
+    font:14px/1.45 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#F2EAD8;
+    --hi:#F2EAD8;--ink:rgba(242,234,216,.78);--dim:rgba(242,234,216,.52);--acc:#C9A227}
   canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
-  .ui{position:fixed;z-index:5;pointer-events:none}
-  #brand{top:calc(16px + env(safe-area-inset-top));left:18px;letter-spacing:.22em;font-size:11px;color:#EFE7D6;
-    text-shadow:0 1px 2px rgba(6,6,7,.95)}
-  #zone{top:calc(36px + env(safe-area-inset-top));left:18px;font-size:13px;color:rgba(242,234,216,.75);letter-spacing:.08em}
-  #hint{bottom:calc(20px + env(safe-area-inset-bottom));left:18px;font-size:11px;color:rgba(242,234,216,.45)}
+  .ui{position:fixed;z-index:5}
+  #brand{top:calc(16px + env(safe-area-inset-top));left:18px;letter-spacing:.22em;font-size:11.5px;color:#EFE7D6;
+    text-shadow:0 1px 2px rgba(6,6,7,.95);pointer-events:auto;cursor:pointer;background:none;border:0;padding:0;font-family:inherit}
+  #nav{top:calc(14px + env(safe-area-inset-top));right:16px;display:flex;gap:18px;pointer-events:auto}
+  #nav a{color:rgba(242,234,216,.72);text-decoration:none;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;
+    padding:6px 2px;border-bottom:1px solid transparent;transition:color .2s,border-color .2s;cursor:pointer}
+  #nav a:hover,#nav a:focus-visible{color:var(--hi);border-bottom-color:rgba(201,162,39,.7)}
+  :focus-visible{outline:2px solid rgba(201,162,39,.85);outline-offset:3px}
+  #load{position:fixed;inset:0;z-index:60;background:#08080b;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:22px;transition:opacity .55s ease}
+  #load.done{opacity:0;pointer-events:none}
+  #load svg{width:min(62vw,260px);height:auto;overflow:visible}
+  #load path{fill:none;stroke:#C9A227;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;
+    stroke-dasharray:520;stroke-dashoffset:520;animation:draw 1.15s .1s ease forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  #lname{font-size:11px;letter-spacing:.34em;color:rgba(242,234,216,.86);opacity:0;animation:lfade .7s .55s ease forwards}
+  @keyframes lfade{to{opacity:1}}
+  #load.quick svg{animation:none;stroke-dashoffset:0;opacity:.5}
+  #load.quick #lname{animation:none;opacity:1}
+  @media (prefers-reduced-motion: reduce){#load path{animation:none;stroke-dashoffset:0}}
+  #plain{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;justify-content:center;gap:18px;
+    padding:32px 24px;background:#08080b;overflow:auto}
+  #plain h1{margin:0;font-size:22px;letter-spacing:.2em;font-weight:600;color:#F2EAD8}
+  #plain .ar{direction:rtl;font-size:17px;line-height:1.9;color:rgba(242,234,216,.9)}
+  #plain p{margin:0;font-size:16px;line-height:1.6;color:rgba(242,234,216,.72)}
+  #plain a{color:#F2EAD8;text-decoration:none;border-bottom:1px solid rgba(201,162,39,.5);padding-bottom:2px}
+  #tagline{bottom:calc(14% + env(safe-area-inset-bottom));left:0;right:0;text-align:center;
+    font-size:16px;line-height:1.85;letter-spacing:.01em;color:rgba(242,234,216,.9);
+    text-shadow:0 1px 10px rgba(6,6,7,.95),0 0 26px rgba(6,6,7,.8);opacity:0;
+    padding:0 26px;transition:opacity .35s linear;pointer-events:none}
+  @media (min-width:900px){#tagline{font-size:19px;bottom:12%}}
+  #about{position:fixed;inset:0;z-index:40;display:none;overflow:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch;
+    background:radial-gradient(72% 72% at 50% 40%,rgba(11,11,14,.95) 0%,rgba(11,11,14,.975) 62%,#0B0B0E 100%)}
+  #about.on{display:block;animation:fadeUp .3s ease both}
+  #awrap{max-width:620px;margin:0 auto;padding:calc(76px + env(safe-area-inset-top)) 24px calc(70px + env(safe-area-inset-bottom))}
+  .alead{margin:0 0 14px;font-size:clamp(19px,2.4vw,26px);line-height:1.35;color:var(--hi);font-weight:500;letter-spacing:-.01em}
+  .alead:not(:first-child){margin-top:34px}
+  .abody{margin:0 0 12px;font-size:16px;line-height:1.72;color:var(--ink)}
+  .aclose{margin:36px 0 0;padding-top:22px;border-top:1px solid rgba(242,234,216,.16);font-size:16px;line-height:1.6;color:var(--hi)}
+  #aback{position:fixed;top:calc(14px + env(safe-area-inset-top));right:16px;background:none;border:0;color:var(--ink);
+    font:inherit;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;padding:6px 2px;z-index:41}
+  #contact{position:fixed;inset:0;z-index:40;display:none;overflow:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch;background:
+    radial-gradient(70% 70% at 50% 40%,rgba(11,11,14,.94) 0%,rgba(11,11,14,.97) 60%,#0B0B0E 100%)}
+  #contact.on{display:block;animation:fadeUp .3s ease both}
+  #cwrap{max-width:620px;margin:0 auto;padding:calc(76px + env(safe-area-inset-top)) 24px calc(70px + env(safe-area-inset-bottom))}
+  #cback{position:fixed;top:calc(14px + env(safe-area-inset-top));right:16px;background:none;border:0;color:var(--ink);
+    font:inherit;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;padding:6px 2px;z-index:41}
+  #contact h1{margin:0 0 14px;font-size:clamp(24px,3vw,34px);line-height:1.15;font-weight:500;color:var(--hi);letter-spacing:-.01em}
+  #clead{margin:0 0 28px;max-width:46ch;font-size:16px;line-height:1.65;color:var(--ink)}
+  #cform label{display:block;margin:0 0 16px;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
+  #cform input,#cform textarea{display:block;width:100%;box-sizing:border-box;margin-top:8px;background:rgba(14,14,17,.8);
+    border:1px solid rgba(242,234,216,.3);border-radius:2px;padding:13px 14px;font:inherit;font-size:16px;color:var(--hi)}
+  #cform input:focus,#cform textarea:focus{outline:none;border-color:var(--acc)}
+  #cform textarea{resize:vertical;min-height:120px}
+  #cform button{width:100%;margin-top:6px;border:1px solid var(--acc);border-radius:2px;padding:15px 18px;background:rgba(11,11,14,.5);
+    color:var(--hi);font:inherit;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+  #cform button:hover{background:rgba(201,162,39,.16)}
+  #cmeta{margin-top:26px;padding-top:20px;border-top:1px solid rgba(242,234,216,.16);font-size:12px;color:var(--dim)}
+  #clinks{display:flex;flex-wrap:wrap;gap:12px 20px;direction:ltr;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+  #clinks a{color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(201,162,39,.5);padding-bottom:3px}
+  #cmeta .mail{margin-top:14px}
+  #cmeta .mail a{color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(201,162,39,.4);padding-bottom:2px}
+  #snd{bottom:calc(12px + env(safe-area-inset-bottom));left:14px;background:none;border:0;padding:14px 6px;min-height:44px;box-sizing:border-box;
+    color:rgba(242,234,216,.6);font:inherit;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;
+    cursor:pointer;pointer-events:auto;transition:color .2s;text-shadow:0 1px 2px rgba(6,6,7,.95)}
+  #snd::before{content:"";display:inline-block;width:13px;height:1px;background:currentColor;vertical-align:middle;margin-right:8px;opacity:.8}
+  #snd:hover,#snd:focus-visible{color:#F2EAD8}
+  #snd[aria-pressed="true"]{color:#C9A227}
 </style>
 </head>
 <body>
 <canvas id="gl"></canvas>
-<div id="brand" class="ui">MOHAMED FAYEZ</div>
-<div id="zone" class="ui">ENTRY &middot; THRESHOLD &middot; DATA SCIENCE</div>
-<div id="hint" class="ui">wheel / swipe / arrow down to travel</div>
+<button id="snd" class="ui" aria-pressed="false" aria-label="Sound"><span>Sound off</span></button>
+<div id="load" aria-hidden="true">
+  <svg viewBox="0 0 300 44"><path d="M6 32 L74 32 L96 18 L204 18 L226 32 L294 32"/></svg>
+  <div id="lname">MOHAMED FAYEZ</div>
+</div>
+<button id="brand" class="ui" type="button" aria-label="Back to the beginning">MOHAMED FAYEZ</button>
+<nav id="nav" class="ui" aria-label="Sections">
+  <a id="nav-data" role="button" tabindex="0">Data</a>
+  <a id="nav-about" role="button" tabindex="0">About</a>
+  <a id="nav-contact" role="button" tabindex="0">Contact</a>
+</nav>
+<div id="tagline" class="ui" dir="rtl" lang="ar">معظم الناس يقرؤون الأرقام. أما أنا فأعيش فيها.</div>
+
+<div id="about" role="dialog" aria-modal="true" aria-label="About">
+  <button id="aback" type="button">Back ↑</button>
+  <div id="awrap">
+    <p class="alead">A statistics graduate who learned early that the story is always in the numbers.</p>
+    <p class="alead">B.Com in Statistics, English Section, Al-Azhar University, Class of 2024 (Very Good).</p>
+    <p class="abody">I began in Cairo at a heritage foundation, digitising manuscripts, then worked in administration, including calculating and disbursing staff payroll.</p>
+    <p class="abody">After graduating I spent over a year abroad in a job far from my field, and used that time to learn statistics and AI on my own.</p>
+    <p class="alead">Question first. Evidence over impressions.</p>
+    <p class="abody">A good question beats a fast answer. An idea does not convince me until it survives a test.</p>
+    <p class="abody">Correlation is not causation, and a result is not a fact until I have checked it.</p>
+    <p class="abody">I do not confuse an idea with a product, or what is finished with what is still being built.</p>
+    <p class="alead">Ideas that get used.</p>
+    <p class="abody">I create content on economy, technology and fintech, in plain words and real numbers, and I built a live dashboard for gold and dollar prices in Egypt.</p>
+    <p class="alead">Moving from analysis to building systems, where data, AI and fintech meet. In time, a technology company of my own.</p>
+    <p class="aclose">Curiosity is where I begin. Learning is how I grow. Impact is what I pursue.</p>
+  </div>
+</div>
+
+<div id="contact" role="dialog" aria-modal="true" aria-label="Contact">
+  <button id="cback" type="button">Back ↑</button>
+  <div id="cwrap">
+    <h1>Let's build something meaningful.</h1>
+    <p id="clead">Write to me. Every message reaches me directly. No accounts, no newsletters, no tracking.</p>
+    <form id="cform" action="https://formspree.io/f/xwlojwlz" method="POST">
+      <label>Name<input name="name" type="text" autocomplete="name" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Subject<input name="subject" type="text"></label>
+      <label>Message<textarea name="message" rows="5" minlength="10" required></textarea></label>
+      <button type="submit">Send message →</button>
+    </form>
+    <div id="cmeta">
+      <div id="clinks">
+        <a href="https://www.linkedin.com/in/mohamed-fayez-ab9626204/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/muhammadfayez01" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.facebook.com/share/1E3fs9mjAc/" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.instagram.com/fayezaii/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@fayez.ai" target="_blank" rel="noopener">TikTok</a>
+      </div>
+      <div class="mail"><a href="mailto:mohamed@mofayez.com">mohamed@mofayez.com</a></div>
+      <div class="mail">Based in: Egypt</div>
+    </div>
+  </div>
+</div>
+<noscript>
+  <div id="plain">
+    <h1>MOHAMED FAYEZ</h1>
+    <div class="ar" dir="rtl" lang="ar">معظم الناس يقرؤون الأرقام. أما أنا فأعيش فيها.</div>
+    <p>Data science. The interactive version of this site needs JavaScript.</p>
+    <p><a href="mailto:mohamed@mofayez.com">mohamed@mofayez.com</a></p>
+    <p><a href="https://www.linkedin.com/in/mohamed-fayez-ab9626204/" target="_blank" rel="noopener">LinkedIn</a> ·
+       <a href="https://github.com/muhammadfayez01" target="_blank" rel="noopener">GitHub</a> ·
+       <a href="https://www.facebook.com/share/1E3fs9mjAc/" target="_blank" rel="noopener">Facebook</a> ·
+       <a href="https://www.instagram.com/fayezaii/" target="_blank" rel="noopener">Instagram</a> ·
+       <a href="https://www.tiktok.com/@fayez.ai" target="_blank" rel="noopener">TikTok</a></p>
+  </div>
+</noscript>
 <script type="module" src="./slice.js"></script>
 </body>
 </html>

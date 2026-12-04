@@ -36,6 +36,11 @@
   #ret{right:16px;bottom:calc(84px + env(safe-area-inset-bottom))}
   #replay{right:16px;bottom:calc(122px + env(safe-area-inset-bottom))}
   #ret.on,#replay.on{display:block}
+  #bar{left:16px;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;gap:6px;flex-wrap:wrap;max-width:min(70vw,360px)}
+  #bar button{background:rgba(14,17,23,.86);border:1px solid var(--line);color:var(--ink);
+    padding:7px 11px;border-radius:3px;font:inherit;font-size:12px;cursor:pointer}
+  #bar button.on{border-color:var(--acc);color:var(--hi)}
+  #bar button:hover{border-color:var(--acc2);color:var(--hi)}
   #gear{top:calc(14px + env(safe-area-inset-top));right:16px;width:40px;height:40px;
     display:flex;align-items:center;justify-content:center;background:transparent;
     border:1px solid transparent;border-radius:50%;color:var(--dim);cursor:pointer;font-size:16px}
@@ -88,6 +93,7 @@
 <div id="msg" class="ui" aria-hidden="true"></div>
 <div id="ctrl" class="ui" aria-hidden="true"></div>
 <div id="closing" class="ui"><div>Curiosity is where I begin. Learning is how I grow. Impact is what I pursue.</div><div class="ar">أبدأ بالفضول، وأنمو بالتعلّم، وأسعى لترك أثر.</div></div>
+<div id="bar" class="ui"><button id="bWf" aria-pressed="false">Wayfinder</button><button id="bG" aria-pressed="false">Guide</button><button id="bM" aria-pressed="false">Metrics</button></div>
 <button id="prompt" class="ui"></button>
 <button id="skip" class="ui">Skip</button>
 <button id="ret" class="ui">↩ Return to main axis</button>

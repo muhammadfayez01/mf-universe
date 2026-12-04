@@ -2329,7 +2329,8 @@
     "R": 120,
     "info": {
      "dim": "D1",
-     "ex": "Step off Dimension 1 into an enclosed hall. You feel open field turn into interior. A hidden chamber (H1) at the far end answers a signal."
+     "ex": "Step off Dimension 1 into an enclosed hall. You feel open field turn into interior. A hidden chamber (H1) at the far end answers a signal.",
+     "exAr": "تطلع من البُعد الأول لقاعة مقفولة. الإحساس بالفضا المفتوح بيتحول لجوّه. فيه حجرة مخفية (H1) في آخر القاعة بتستجيب لإشارة."
     }
    },
    {
@@ -2349,7 +2350,8 @@
     "R": 130,
     "info": {
      "dim": "D2",
-     "ex": "A tall orientation tower seen from D1 to D3. You approach it to read where you are relative to the Core. It is a landmark, not enterable."
+     "ex": "A tall orientation tower seen from D1 to D3. You approach it to read where you are relative to the Core. It is a landmark, not enterable.",
+     "exAr": "برج توجيه عالي بيتشاف من البُعد الأول للتالت. بتقرّب منه عشان تعرف موقعك بالنسبة للنواة. ده علامة، مش مكان تدخله."
     }
    },
    {
@@ -2369,7 +2371,8 @@
     "R": 170,
     "info": {
      "dim": "D3",
-     "ex": "A long bridge hall pointing at the Core. You walk it end to end while the Core grows ahead. H2 is hidden under the deck."
+     "ex": "A long bridge hall pointing at the Core. You walk it end to end while the Core grows ahead. H2 is hidden under the deck.",
+     "exAr": "قاعة كوبري طويلة بتبص على النواة. بتمشيها من أولها لآخرها والنواة بتكبر قدامك. H2 مخفية تحت أرضية الكوبري."
     }
    },
    {
@@ -2389,7 +2392,8 @@
     "R": 150,
     "info": {
      "dim": "D4",
-     "ex": "A suspended slab beneath Dimension 4. You approach it to read depth under the Entrepreneurship dimension. It is a landmark, not enterable."
+     "ex": "A suspended slab beneath Dimension 4. You approach it to read depth under the Entrepreneurship dimension. It is a landmark, not enterable.",
+     "exAr": "بلاطة معلّقة تحت البُعد الرابع. بتقرّب منها عشان تحس بالعمق تحت بُعد ريادة الأعمال. دي علامة، مش مكان تدخله."
     }
    },
    {
@@ -2409,7 +2413,8 @@
     "R": 150,
     "info": {
      "dim": "Core",
-     "ex": "A colonnade beside the Core. You walk its arches with the Core arms beside you. This is the close approach to the Core."
+     "ex": "A colonnade beside the Core. You walk its arches with the Core arms beside you. This is the close approach to the Core.",
+     "exAr": "بواكي جنب النواة. بتمشي تحت عقودها وأذرع النواة جنبك. ده أقرب مسار للنواة."
     }
    }
   ],

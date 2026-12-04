@@ -7,7 +7,7 @@
 <title>MOHAMED FAYEZ</title>
 <meta name="robots" content="noindex">
 <style>
-  :root{--bg:#08090C;--ink:#DCE3ED;--hi:#F5F6F8;--dim:#96a2b8;--line:#2a3344;--acc:#7FA8D8;--acc2:#377DFF}
+  :root{--bg:#0B0B0E;--ink:#F2EAD8;--hi:#F2EAD8;--dim:#8C8A80;--line:#2A2A30;--acc:#C9A227;--acc2:#C9A227}
   *{box-sizing:border-box}
   html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);
     font:14px/1.45 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
@@ -21,14 +21,14 @@
     background:rgba(8,9,12,.82);border:1px solid var(--line);padding:7px 10px;border-radius:3px;opacity:0;transition:opacity .7s;pointer-events:none}
   #msg.on{opacity:1}
   #prompt{bottom:calc(26px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
-    background:rgba(18,22,30,.92);border:1px solid var(--line);color:var(--hi);
+    background:rgba(11,11,14,.92);border:1px solid var(--line);color:var(--hi);
     padding:10px 16px;border-radius:3px;font:inherit;cursor:pointer;display:none;max-width:86vw;text-align:center;white-space:pre-line}
   #prompt.on{display:block}
   #skip{bottom:calc(26px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
-    display:none;background:rgba(18,22,30,.92);border:1px solid var(--acc);color:var(--hi);
+    display:none;background:rgba(11,11,14,.92);border:1px solid var(--acc);color:var(--hi);
     padding:9px 16px;border-radius:3px;font:inherit;cursor:pointer}
   #skip.on{display:block}
-  #ret,#replay{display:none;background:rgba(18,22,30,.92);border:1px solid var(--line);color:var(--ink);
+  #ret,#replay{display:none;background:rgba(11,11,14,.92);border:1px solid var(--line);color:var(--ink);
     padding:7px 12px;border-radius:3px;font:inherit;font-size:12px;cursor:pointer}
   #ret{right:16px;bottom:calc(84px + env(safe-area-inset-bottom))}
   #replay{right:16px;bottom:calc(122px + env(safe-area-inset-bottom))}
@@ -42,11 +42,11 @@
   #gear[aria-expanded="true"] .b{background:#E8EAEE}
   @media (max-width:700px){#gear{right:16px;top:16px;width:44px!important;height:44px!important;box-sizing:border-box}#gear .bars{transform:translate(-50%,-50%) scale(.6875)}}
   #sndbtn{left:16px;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;
-    background:rgba(14,17,23,.86);border:1px solid var(--line);color:var(--ink);border-radius:22px;padding:9px 14px;font:inherit;font-size:12px;cursor:pointer}
+    background:rgba(11,11,14,.86);border:1px solid var(--line);color:var(--ink);border-radius:22px;padding:9px 14px;font:inherit;font-size:12px;cursor:pointer}
   #sndbtn .ico{width:9px;height:9px;border-radius:50%;background:#4a5261;display:block}
   #sndbtn[aria-pressed="true"]{border-color:var(--acc);color:var(--hi)}
   #sndbtn[aria-pressed="true"] .ico{background:#7FA8D8;box-shadow:0 0 8px #7FA8D8}
-  #bar button{background:rgba(14,17,23,.86);border:1px solid var(--line);color:var(--ink);
+  #bar button{background:rgba(11,11,14,.86);border:1px solid var(--line);color:var(--ink);
     padding:7px 11px;border-radius:3px;font:inherit;font-size:12px;cursor:pointer}
   #bar button.on{border-color:var(--acc);color:var(--hi)}
   #bar button:hover{border-color:var(--acc2);color:var(--hi)}
@@ -76,14 +76,50 @@
     background:rgba(10,13,19,.97);border:1px solid var(--line);border-radius:4px;display:none;font-size:12px;overflow:hidden}
   #wfp.on{display:block}#wfh{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;
     border-bottom:1px solid var(--line);color:var(--dim);font-size:11px;letter-spacing:.14em}#wfh span{display:flex;gap:4px}
-  #acc .accrow{border-bottom:1px solid rgba(42,51,68,.7)}#acc .accrow:last-child{border-bottom:0}
+  #acc .accrow{border-bottom:1px solid rgba(42,51,68,.55)}#acc .accrow:last-child{border-bottom:0}
   .acch{display:flex;width:100%;justify-content:space-between;align-items:center;background:transparent;border:0;
-    color:var(--ink);font:inherit;font-size:13px;padding:11px 12px;cursor:pointer;text-align:left}
-  .acch::after{content:'+';color:var(--dim);font-size:14px;line-height:1}
-  .acch[aria-expanded="true"]{color:var(--hi)}.acch[aria-expanded="true"]::after{content:'\2212'}
+    color:var(--ink);font:inherit;font-size:13.5px;letter-spacing:.01em;padding:13px 14px;cursor:pointer;text-align:left;
+    min-height:46px;transition:background .16s cubic-bezier(.25,.1,.25,1),color .16s}
+  .acch:hover{background:rgba(201,162,39,.07);color:var(--hi)}
+  .acch:focus-visible{outline:1px solid var(--acc);outline-offset:-2px}
+  .acch::after{content:'+';color:var(--dim);font-size:14px;line-height:1;transition:color .16s}
+  .acch:hover::after{color:var(--acc)}
+  .acch[aria-expanded="true"]{color:var(--hi)}.acch[aria-expanded="true"]::after{content:'\2212';color:var(--acc)}
+  .accrow-btn .acch::after{content:none!important;display:none!important}
+  .accrow-btn .acch[aria-pressed="true"]{color:var(--hi)}
+  
+  
   .accb{display:none;padding:0 12px 12px}#acc .accrow.open .accb{display:block}
   #wfh2{display:flex;justify-content:space-between;align-items:center;padding:2px 0 7px;color:var(--hi);font-size:12px}
   #wfh2 span{display:flex;gap:4px}
+  .accrow-btn .acch::after{content:'\2192';font-size:13px}
+  #cpage{position:fixed;inset:0;z-index:40;background:rgba(6,7,10,.975);display:none;
+    overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;user-select:text;-webkit-user-select:text}
+  #cpage.on{display:block}
+  #cpwrap{max-width:620px;margin:0 auto;padding:calc(34px + env(safe-area-inset-top)) 22px calc(46px + env(safe-area-inset-bottom))}
+  #cpx{position:fixed;right:14px;top:calc(12px + env(safe-area-inset-top));width:44px;height:44px;
+    background:transparent;border:1px solid var(--line);border-radius:50%;color:var(--ink);font-size:15px;
+    line-height:1;cursor:pointer;z-index:41}
+  #cpx:hover{border-color:var(--acc);color:var(--hi)}
+  #cpage h1{margin:0 0 10px;font-size:26px;line-height:1.22;font-weight:500;color:var(--hi);letter-spacing:-.01em}
+  #cplead{margin:0 0 24px;color:var(--dim);font-size:13.5px}
+  #cpf label{display:block;margin:0 0 13px;font-size:10.5px;letter-spacing:.14em;color:var(--dim)}
+  #cpf input,#cpf textarea{display:block;width:100%;margin-top:7px;background:rgba(14,17,23,.92);
+    border:1px solid var(--line);color:var(--hi);font:inherit;font-size:14px;padding:11px 12px;
+    border-radius:3px;outline:none;resize:vertical}
+  #cpf input:focus,#cpf textarea:focus{border-color:var(--acc)}
+  #cpf button[type=submit]{width:100%;margin-top:4px;background:transparent;border:1px solid var(--acc);
+    color:var(--hi);padding:12px 18px;border-radius:3px;font:inherit;font-size:13.5px;cursor:pointer}
+  #cpf button[type=submit]:hover{background:rgba(201,162,39,.1)}
+  #cpstatus{min-height:20px;margin:12px 0 0;font-size:12.5px;line-height:1.5;color:var(--dim)}
+  #cpstatus.ok{color:var(--acc)}
+  #cpmeta{margin-top:26px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;line-height:1.9}
+  #cpmeta a{color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(127,168,216,.35)}
+  #cpmeta a:hover{color:var(--hi);border-bottom-color:var(--acc)}
+  .cpgrp{margin:16px 0 0}
+  .cpgrp span{display:block;font-size:10.5px;letter-spacing:.14em;color:var(--dim);margin-bottom:6px}
+  .cpgrp a{display:inline-block;margin:0 16px 6px 0}
+  @media (max-width:700px){#cpage h1{font-size:21px}#cpwrap{padding-left:18px;padding-right:18px}}
   body.panel-open #sndbtn,body.panel-open #skip,body.panel-open #prompt,body.panel-open #msg{display:none!important}
   #wfp button{background:transparent;color:var(--ink);border:1px solid var(--line);padding:6px 8px;
     font:inherit;font-size:11.5px;cursor:pointer;border-radius:3px;touch-action:manipulation}
@@ -113,19 +149,18 @@
 <div id="msg" class="ui" aria-hidden="true"></div>
 <div id="closing" class="ui"><div>Curiosity is where I begin. Learning is how I grow. Impact is what I pursue.</div><div class="ar">أبدأ بالفضول، وأنمو بالتعلّم، وأسعى لترك أثر.</div></div>
 <button id="prompt" class="ui"></button>
-<button id="skip" class="ui">Skip</button>
+<button id="skip" class="ui" data-ar="تخطي">Skip</button>
 <button id="ret" class="ui">↩ Return to main axis</button>
 <button id="replay" class="ui">↻ Replay final revelation</button>
 
 <div id="wfp" class="ui" role="dialog" aria-label="Menu">
-  <div id="wfh"><b>Menu</b><span><button id="wfx" aria-label="Close">✕</button></span></div>
+  <div id="wfh"><b data-ar="القائمة">Menu</b><span><button id="wfx" aria-label="Close">✕</button></span></div>
   <div id="acc">
-    <div class="accrow" data-k="contact">
-      <button class="acch" aria-expanded="false" aria-controls="accb-contact">Contact</button>
-      <div class="accb" id="accb-contact"><a id="wfContact" href="mailto:hello@mofayez.com" data-ar="تواصل">hello@mofayez.com</a></div>
+    <div class="accrow accrow-btn" data-k="contact">
+      <button class="acch" id="cpOpen" aria-haspopup="dialog" aria-controls="cpage" data-ar="تواصل">Contact</button>
     </div>
     <div class="accrow" data-k="map">
-      <button class="acch" aria-expanded="false" aria-controls="accb-map">Map</button>
+      <button class="acch" aria-expanded="false" aria-controls="accb-map" data-ar="الخريطة">Map</button>
       <div class="accb" id="accb-map">
         <div id="wfh2"><b id="wfl">World Overview</b><span><button id="wfl0">World</button><button id="wfl1">Region</button><button id="wfl2">Detail</button></span></div>
         <div id="wfm"><canvas id="wf"></canvas><div id="wfz"><button id="wfin" aria-label="Zoom in">+</button><button id="wfout" aria-label="Zoom out">−</button><button id="wfrec">◎ Recenter</button></div></div>
@@ -133,20 +168,48 @@
         <div id="wfi"></div>
       </div>
     </div>
-    <div class="accrow" data-k="auto">
-      <button class="acch" aria-expanded="false" aria-controls="accb-auto">Auto-play</button>
-      <div class="accb" id="accb-auto"><button id="wfAuto" aria-pressed="false" data-ar="تشغيل تلقائي">Auto-play</button></div>
+    <div class="accrow accrow-btn" data-k="auto">
+      <button class="acch" id="wfAuto" aria-pressed="false" data-ar="تشغيل تلقائي">Auto-play</button>
     </div>
-    <div class="accrow" data-k="lang">
-      <button class="acch" aria-expanded="false" aria-controls="accb-lang">العربية</button>
-      <div class="accb" id="accb-lang"><button id="wfLang" aria-pressed="false">العربية</button></div>
+    <div class="accrow accrow-btn" data-k="lang">
+      <button class="acch" id="wfLang" aria-pressed="false">العربية</button>
     </div>
   </div>
 </div>
 <button id="gear" aria-label="World panel" aria-expanded="false" aria-controls="panel">
   <span class="bars"><span class="b b1"></span><span class="b b2"></span><span class="seam"></span></span>
 </button>
-<button id="sndbtn" class="ui" aria-pressed="false" aria-label="Sound off"><span class="ico"></span><span class="lbl">Sound off</span></button>
+<button id="sndbtn" class="ui" aria-pressed="false" aria-label="Sound off"><span class="ico"></span><span class="lbl" data-ar="الصوت مقفول">Sound off</span></button>
+<section id="cpage" role="dialog" aria-modal="true" aria-label="Contact">
+  <button id="cpx" aria-label="Close contact">✕</button>
+  <div id="cpwrap">
+    <h1 data-ar="خلّينا نبني حاجة ليها معنى.">Let's build something meaningful.</h1>
+    <p id="cplead" data-ar="ابعت رسالة. بتوصل على بريدي مباشرة. من غير حساب ولا تتبع ولا نشرة بريدية.">Send a message. It goes straight to my inbox. No account, no tracking, no newsletter.</p>
+    <form id="cpf" action="https://formspree.io/f/xwlojwlz" method="POST" novalidate>
+      <label>Name<input name="name" type="text" autocomplete="name" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Subject<input name="subject" type="text"></label>
+      <label>Message<textarea name="message" rows="5" minlength="10" required></textarea></label>
+      <button type="submit" data-ar="ابعت الرسالة ←">Send message →</button>
+      <p id="cpstatus" role="status" aria-live="polite"></p>
+    </form>
+    <div id="cpmeta">
+      <div><a href="mailto:mohamed@mofayez.com">mohamed@mofayez.com</a></div>
+      <div class="cpgrp">
+        <span>PROFESSIONAL</span>
+        <a href="https://linkedin.com/in/mohamed-fayez-ab9626204" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/muhammadfayez01" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div class="cpgrp">
+        <span>ELSEWHERE</span>
+        <a href="https://facebook.com/share/1T2FhojKLJ/" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://instagram.com/fayezaii/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://tiktok.com/@fayez.ai" target="_blank" rel="noopener">TikTok</a>
+      </div>
+      <div style="color:var(--dim);margin-top:14px">Based in: Egypt</div>
+    </div>
+  </div>
+</section>
 <script type="module" src="./bundle.js"></script>
 </body>
 </html>

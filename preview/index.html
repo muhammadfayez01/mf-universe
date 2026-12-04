@@ -20,9 +20,6 @@
   #msg{bottom:calc(78px + env(safe-area-inset-bottom));left:18px;max-width:min(70vw,320px);font-size:12.5px;line-height:1.5;color:var(--ink);
     background:rgba(8,9,12,.82);border:1px solid var(--line);padding:7px 10px;border-radius:3px;opacity:0;transition:opacity .7s;pointer-events:none}
   #msg.on{opacity:1}
-  #ctrl{top:calc(58px + env(safe-area-inset-top));left:18px;max-width:300px;font-size:12px;line-height:1.5;color:var(--ink);
-    background:rgba(8,9,12,.82);border:1px solid var(--line);padding:8px 10px;border-radius:3px;opacity:0;transition:opacity .5s;pointer-events:none}
-  #ctrl.on{opacity:1}#ctrl.behind{opacity:0}#ctrl h4{margin:0 0 4px;font-size:12px;color:var(--hi)}#ctrl b{color:var(--acc);display:inline-block;min-width:44px}
   #prompt{bottom:calc(26px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
     background:rgba(18,22,30,.92);border:1px solid var(--line);color:var(--hi);
     padding:10px 16px;border-radius:3px;font:inherit;cursor:pointer;display:none;max-width:86vw;text-align:center;white-space:pre-line}
@@ -36,7 +33,19 @@
   #ret{right:16px;bottom:calc(84px + env(safe-area-inset-bottom))}
   #replay{right:16px;bottom:calc(122px + env(safe-area-inset-bottom))}
   #ret.on,#replay.on{display:block}
-  #bar{left:16px;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;gap:6px;flex-wrap:wrap;max-width:min(70vw,360px)}
+  #gear{position:fixed;right:24px!important;top:24px!important;width:64px!important;height:64px!important;box-sizing:border-box;background:transparent;border:0;padding:0;cursor:pointer;z-index:9}
+  #gear .bars{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:34px;height:34px;display:block}
+  #gear .b{position:absolute;left:0;width:34px;height:4px;border-radius:2px;background:#C9CED6;transition:background .16s cubic-bezier(.25,.1,.25,1)}
+  #gear .b1{top:7px}#gear .b2{bottom:7px}
+  #gear .seam{position:absolute;left:39px;top:7px;width:2px;height:20px;border-radius:1px;background:#7FA8D8}
+  #gear:hover .b,#gear:focus-visible .b{background:#E8EAEE}#gear:hover .seam,#gear:focus-visible .seam{background:#A8CCF7}
+  #gear[aria-expanded="true"] .b{background:#E8EAEE}
+  @media (max-width:700px){#gear{right:16px;top:16px;width:44px!important;height:44px!important;box-sizing:border-box}#gear .bars{transform:translate(-50%,-50%) scale(.6875)}}
+  #sndbtn{left:16px;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;
+    background:rgba(14,17,23,.86);border:1px solid var(--line);color:var(--ink);border-radius:22px;padding:9px 14px;font:inherit;font-size:12px;cursor:pointer}
+  #sndbtn .ico{width:9px;height:9px;border-radius:50%;background:#4a5261;display:block}
+  #sndbtn[aria-pressed="true"]{border-color:var(--acc);color:var(--hi)}
+  #sndbtn[aria-pressed="true"] .ico{background:#7FA8D8;box-shadow:0 0 8px #7FA8D8}
   #bar button{background:rgba(14,17,23,.86);border:1px solid var(--line);color:var(--ink);
     padding:7px 11px;border-radius:3px;font:inherit;font-size:12px;cursor:pointer}
   #bar button.on{border-color:var(--acc);color:var(--hi)}
@@ -58,9 +67,6 @@
   #closing{left:50%;bottom:14%;transform:translateX(-50%);text-align:center;color:var(--hi);opacity:0;
     transition:opacity 2s;width:min(92vw,760px);font:16px/1.7 Georgia,serif;pointer-events:none}
   #closing.on{opacity:1}#closing .ar{direction:rtl;font-size:18px;color:var(--ink);margin-top:6px}
-  #metrics{left:18px;bottom:18px;background:rgba(8,9,12,.82);border:1px solid var(--line);padding:8px 10px;
-    display:none;white-space:pre;font:11px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--ink)}
-  #metrics.on{display:block}
   #guide{left:50%;top:50%;transform:translate(-50%,-50%);width:min(92vw,620px);max-height:80vh;overflow:auto;
     background:rgba(8,9,12,.96);border:1px solid var(--line);padding:16px 18px;display:none;z-index:6;
     font-size:12.5px;line-height:1.55;touch-action:pan-y}
@@ -74,15 +80,21 @@
   #wfp button{background:transparent;color:var(--ink);border:1px solid var(--line);padding:6px 8px;
     font:inherit;font-size:11.5px;cursor:pointer;border-radius:3px;touch-action:manipulation}
   #wfp button.on{border-color:var(--acc);color:var(--hi)}
-  #wfm{position:relative;height:min(46vh,340px)}#wf{width:100%;height:100%;display:block;touch-action:none}
+  #wfm{position:relative;height:min(46vh,340px)}
+  @media (max-height:620px){#wfm{height:32vh}#wfi{min-height:70px;font-size:11.5px}}#wf{width:100%;height:100%;display:block;touch-action:none}
   #wfz{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:4px;align-items:flex-end}
   #wfch{display:flex;flex-wrap:wrap;gap:4px;padding:7px 9px;border-top:1px solid var(--line)}
   #wfi{padding:7px 10px;border-top:1px solid var(--line);min-height:110px;line-height:1.5}
   #wfi b{color:var(--hi)}#wfi small{color:var(--dim)}#wfi div{margin:3px 0 5px}
   #wfa{padding:0 10px 9px}
+  #wfset{display:flex;gap:6px;flex-wrap:wrap;padding:8px 9px;border-top:1px solid var(--line);align-items:center}
+  #wfset a{background:transparent;color:var(--ink);border:1px solid var(--line);padding:6px 8px;font-size:11.5px;text-decoration:none;border-radius:3px}
+  #wfset button[aria-pressed="true"]{border-color:var(--acc);color:var(--hi)}
+  #wfx{min-width:30px;min-height:30px;font-size:14px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+  @media (max-width:700px){#wfx{min-width:44px;min-height:44px;font-size:19px}#wfh{padding:6px 6px 6px 9px}}
   @media (max-width:700px){#wfp{left:12px;right:12px;width:auto;top:calc(60px + env(safe-area-inset-top));
     bottom:calc(12px + env(safe-area-inset-bottom));overflow:auto}#wfm{height:42vh;flex:none}}
-  @media (max-width:640px){#brand{font-size:10px}#zone{font-size:13px}#msg{max-width:60vw}#ctrl{max-width:64vw}}
+  @media (max-width:640px){#brand{font-size:10px}#zone{font-size:13px}#msg{max-width:60vw}}
 </style>
 </head>
 <body>
@@ -91,43 +103,27 @@
 <div id="zone" class="ui" aria-live="polite"></div>
 <div id="live" role="status" aria-live="polite"></div>
 <div id="msg" class="ui" aria-hidden="true"></div>
-<div id="ctrl" class="ui" aria-hidden="true"></div>
 <div id="closing" class="ui"><div>Curiosity is where I begin. Learning is how I grow. Impact is what I pursue.</div><div class="ar">أبدأ بالفضول، وأنمو بالتعلّم، وأسعى لترك أثر.</div></div>
-<div id="bar" class="ui"><button id="bWf" aria-pressed="false">Wayfinder</button><button id="bG" aria-pressed="false">Guide</button><button id="bM" aria-pressed="false">Metrics</button></div>
 <button id="prompt" class="ui"></button>
 <button id="skip" class="ui">Skip</button>
 <button id="ret" class="ui">↩ Return to main axis</button>
 <button id="replay" class="ui">↻ Replay final revelation</button>
-<div id="metrics" class="ui" aria-hidden="true"></div>
-<div id="guide" class="ui" role="dialog" aria-label="Guide">
-  <h3>Guide · dimensions, gateways, regions (greybox · names provisional except the four dimensions)</h3>
-  <p><b>D1 Data Science</b> · The Origin Field → <b>G1 The Proof</b> → <b>SR1 The Vault</b> (explorable)<br><small>Step off Dimension 1 into an enclosed hall. Open field turns into interior. Hidden chamber H1 inside.</small></p>
-  <p><b>D2 AI</b> · The Neural Expanse → <b>G2 The Cortex</b> → <b>SR2 The Spine</b> (landmark)<br><small>Orientation tower seen from D1 to D3. Approach it to read where you are relative to the Core. Not enterable.</small></p>
-  <p><b>D3 FinTech</b> · The Flowing Systems → <b>G3 The Ledger</b> → <b>SR3 The Bridge Hall</b> (explorable)<br><small>Long bridge hall pointing at the Core. Walk it end to end. Hidden area H2 under the deck.</small></p>
-  <p><b>D4 Entrepreneurship</b> · The Architecture of Ideas → <b>G4 The Assembly</b> → <b>SR4 The Slab</b> (landmark)<br><small>Suspended slab beneath Dimension 4. Approach to read depth under it. Not enterable.</small></p>
-  <p><b>The Core</b> → <b>SR5 The Arcade</b> (explorable)<br><small>Colonnade beside the Core. Prompt appears when you are near the end of the axis (about 480 m from its entry), or use the Wayfinder.</small></p>
-  <p><small>Gateways react as you approach (they open, no stop). Enter / tap while near one is optional. H3 is a hidden signal on D2. Tab: Wayfinder · R: return to axis · I: this guide.</small></p>
-</div>
+
 <div id="wfp" class="ui" role="dialog" aria-label="Wayfinder">
   <div id="wfh"><b id="wfl">World Overview</b><span><button id="wfl0">World</button><button id="wfl1">Region</button><button id="wfl2">Detail</button><button id="wfx" aria-label="Close">✕</button></span></div>
   <div id="wfm"><canvas id="wf"></canvas><div id="wfz"><button id="wfin" aria-label="Zoom in">+</button><button id="wfout" aria-label="Zoom out">−</button><button id="wfrec">◎ Recenter</button></div></div>
-  <div id="wfch"></div><div id="wfi"></div><div id="wfa"><button id="wfret">↩ Return to main axis</button></div>
-</div>
-<button id="gear" class="ui" aria-label="Settings" aria-expanded="false" aria-controls="panel">⚙</button>
-<div id="panel" class="ui" role="dialog" aria-label="Settings">
-  <h2>QUALITY</h2>
-  <div class="row" id="qrow">
-    <button class="opt" data-q="auto" aria-pressed="true">Auto</button>
-    <button class="opt" data-q="high" aria-pressed="false">High</button>
-    <button class="opt" data-q="medium" aria-pressed="false">Medium</button>
-    <button class="opt" data-q="low" aria-pressed="false">Low</button>
+  <div id="wfch"></div>
+  <div id="wfset">
+    <button id="wfAuto" aria-pressed="false" data-ar="تشغيل تلقائي">Auto-play</button>
+    <a id="wfContact" href="mailto:hello@mofayez.com" data-ar="تواصل">Contact</a>
+    <button id="wfLang" aria-pressed="false">العربية</button>
   </div>
-  <h2>SOUND</h2>
-  <div class="row"><button class="opt" id="sndbtn" aria-pressed="false">Gateway sound: off</button></div>
-  <h2>MOTION</h2>
-  <div class="row"><button class="opt" id="rmbtn" aria-pressed="false">Reduced motion</button></div>
-  <p class="note" id="qnote">Auto picks a level at start and stays there for this visit.</p>
+  <div id="wfi"></div>
 </div>
+<button id="gear" aria-label="World panel" aria-expanded="false" aria-controls="panel">
+  <span class="bars"><span class="b b1"></span><span class="b b2"></span><span class="seam"></span></span>
+</button>
+<button id="sndbtn" class="ui" aria-pressed="false" aria-label="Sound off"><span class="ico"></span><span class="lbl">Sound off</span></button>
 <script type="module" src="./bundle.js"></script>
 </body>
 </html>

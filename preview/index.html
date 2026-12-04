@@ -72,15 +72,23 @@
     font-size:12.5px;line-height:1.55;touch-action:pan-y}
   #guide.on{display:block}#guide h3{margin:0 0 8px;color:var(--hi);font-size:13px}
   #guide p{margin:0 0 8px;color:var(--ink)}#guide b{color:var(--hi)}#guide small{color:var(--dim)}
-  #wfp{right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:min(96vw,540px);
-    background:rgba(10,13,19,.97);border:1px solid var(--line);border-radius:4px;display:none;z-index:7;
-    flex-direction:column;font-size:12px}
-  #wfp.on{display:flex}#wfh{display:flex;justify-content:space-between;align-items:center;padding:7px 9px;
-    border-bottom:1px solid var(--line);color:var(--hi)}#wfh span{display:flex;gap:4px}
+  #wfp{top:calc(62px + env(safe-area-inset-top));right:16px;width:min(60vw,560px);z-index:7;
+    background:rgba(10,13,19,.97);border:1px solid var(--line);border-radius:4px;display:none;font-size:12px;overflow:hidden}
+  #wfp.on{display:block}#wfh{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;
+    border-bottom:1px solid var(--line);color:var(--dim);font-size:11px;letter-spacing:.14em}#wfh span{display:flex;gap:4px}
+  #acc .accrow{border-bottom:1px solid rgba(42,51,68,.7)}#acc .accrow:last-child{border-bottom:0}
+  .acch{display:flex;width:100%;justify-content:space-between;align-items:center;background:transparent;border:0;
+    color:var(--ink);font:inherit;font-size:13px;padding:11px 12px;cursor:pointer;text-align:left}
+  .acch::after{content:'+';color:var(--dim);font-size:14px;line-height:1}
+  .acch[aria-expanded="true"]{color:var(--hi)}.acch[aria-expanded="true"]::after{content:'\2212'}
+  .accb{display:none;padding:0 12px 12px}#acc .accrow.open .accb{display:block}
+  #wfh2{display:flex;justify-content:space-between;align-items:center;padding:2px 0 7px;color:var(--hi);font-size:12px}
+  #wfh2 span{display:flex;gap:4px}
+  body.panel-open #sndbtn,body.panel-open #skip,body.panel-open #prompt,body.panel-open #msg{display:none!important}
   #wfp button{background:transparent;color:var(--ink);border:1px solid var(--line);padding:6px 8px;
     font:inherit;font-size:11.5px;cursor:pointer;border-radius:3px;touch-action:manipulation}
   #wfp button.on{border-color:var(--acc);color:var(--hi)}
-  #wfm{position:relative;height:min(46vh,340px)}
+  #wfm{position:relative;height:min(46vh,340px);border:1px solid var(--line);border-radius:3px;overflow:hidden}
   @media (max-height:620px){#wfm{height:32vh}#wfi{min-height:70px;font-size:11.5px}}#wf{width:100%;height:100%;display:block;touch-action:none}
   #wfz{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:4px;align-items:flex-end}
   #wfch{display:flex;flex-wrap:wrap;gap:4px;padding:7px 9px;border-top:1px solid var(--line)}
@@ -92,8 +100,8 @@
   #wfset button[aria-pressed="true"]{border-color:var(--acc);color:var(--hi)}
   #wfx{min-width:30px;min-height:30px;font-size:14px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
   @media (max-width:700px){#wfx{min-width:44px;min-height:44px;font-size:19px}#wfh{padding:6px 6px 6px 9px}}
-  @media (max-width:700px){#wfp{left:12px;right:12px;width:auto;top:calc(60px + env(safe-area-inset-top));
-    bottom:calc(12px + env(safe-area-inset-bottom));overflow:auto}#wfm{height:42vh;flex:none}}
+  @media (max-width:700px){#wfp{left:12px;right:12px;width:auto;top:calc(58px + env(safe-area-inset-top));
+    max-height:82vh;overflow:auto}#wfm{height:40vh;flex:none}}
   @media (max-width:640px){#brand{font-size:10px}#zone{font-size:13px}#msg{max-width:60vw}}
 </style>
 </head>
@@ -109,16 +117,31 @@
 <button id="ret" class="ui">↩ Return to main axis</button>
 <button id="replay" class="ui">↻ Replay final revelation</button>
 
-<div id="wfp" class="ui" role="dialog" aria-label="Wayfinder">
-  <div id="wfh"><b id="wfl">World Overview</b><span><button id="wfl0">World</button><button id="wfl1">Region</button><button id="wfl2">Detail</button><button id="wfx" aria-label="Close">✕</button></span></div>
-  <div id="wfm"><canvas id="wf"></canvas><div id="wfz"><button id="wfin" aria-label="Zoom in">+</button><button id="wfout" aria-label="Zoom out">−</button><button id="wfrec">◎ Recenter</button></div></div>
-  <div id="wfch"></div>
-  <div id="wfset">
-    <button id="wfAuto" aria-pressed="false" data-ar="تشغيل تلقائي">Auto-play</button>
-    <a id="wfContact" href="mailto:hello@mofayez.com" data-ar="تواصل">Contact</a>
-    <button id="wfLang" aria-pressed="false">العربية</button>
+<div id="wfp" class="ui" role="dialog" aria-label="Menu">
+  <div id="wfh"><b>Menu</b><span><button id="wfx" aria-label="Close">✕</button></span></div>
+  <div id="acc">
+    <div class="accrow" data-k="contact">
+      <button class="acch" aria-expanded="false" aria-controls="accb-contact">Contact</button>
+      <div class="accb" id="accb-contact"><a id="wfContact" href="mailto:hello@mofayez.com" data-ar="تواصل">hello@mofayez.com</a></div>
+    </div>
+    <div class="accrow" data-k="map">
+      <button class="acch" aria-expanded="false" aria-controls="accb-map">Map</button>
+      <div class="accb" id="accb-map">
+        <div id="wfh2"><b id="wfl">World Overview</b><span><button id="wfl0">World</button><button id="wfl1">Region</button><button id="wfl2">Detail</button></span></div>
+        <div id="wfm"><canvas id="wf"></canvas><div id="wfz"><button id="wfin" aria-label="Zoom in">+</button><button id="wfout" aria-label="Zoom out">−</button><button id="wfrec">◎ Recenter</button></div></div>
+        <div id="wfch"></div>
+        <div id="wfi"></div>
+      </div>
+    </div>
+    <div class="accrow" data-k="auto">
+      <button class="acch" aria-expanded="false" aria-controls="accb-auto">Auto-play</button>
+      <div class="accb" id="accb-auto"><button id="wfAuto" aria-pressed="false" data-ar="تشغيل تلقائي">Auto-play</button></div>
+    </div>
+    <div class="accrow" data-k="lang">
+      <button class="acch" aria-expanded="false" aria-controls="accb-lang">العربية</button>
+      <div class="accb" id="accb-lang"><button id="wfLang" aria-pressed="false">العربية</button></div>
+    </div>
   </div>
-  <div id="wfi"></div>
 </div>
 <button id="gear" aria-label="World panel" aria-expanded="false" aria-controls="panel">
   <span class="bars"><span class="b b1"></span><span class="b b2"></span><span class="seam"></span></span>

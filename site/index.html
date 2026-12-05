@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en" style="background:#08080A">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mohamed Fayez</title>
+<meta name="description" content="Mohamed Fayez. The work, the numbers, and a live gold and dollar dashboard for Egypt.">
+<meta name="theme-color" content="#08080A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2308080A'/%3E%3Ctext x='32' y='44' font-family='Helvetica,Arial,sans-serif' font-size='26' font-weight='700' fill='%23C9A227' text-anchor='middle'%3EMF%3C/text%3E%3C/svg%3E">
+<script>(function(){var v=null;try{v=localStorage.getItem("mf_lang")}catch(e){}var ar=(v==="ar")||(v!=="en"&&/^ar([-_]|$)/i.test(navigator.language||""));if(ar){document.documentElement.setAttribute("lang","ar");document.documentElement.setAttribute("dir","rtl")}})()</script>
+<script>document.documentElement.classList.add("intro");setTimeout(function(){document.documentElement.classList.remove("intro");var v=document.getElementById("intro");if(v){v.className="";v.style.display="none"}},4200)</script>
+<style>
+  :root{
+    --bg:#08080A; --ink:#F4EDDD; --mut:rgba(244,237,221,.80); --dim:rgba(244,237,221,.64);
+    --gold:#C9A227; --copper:#8C6A2F; --line:rgba(244,237,221,.14); --basalt:#131316;
+    --ease:cubic-bezier(.2,.75,.2,1);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:auto;-webkit-text-size-adjust:100%;overflow-x:clip;scroll-padding-top:76px}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden}
+  ::selection{background:var(--gold);color:#08080A}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+
+  /* ---------- the one moving thing: gold tallies that answer the pointer ---------- */
+  #fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.95;transition:opacity .35s ease}
+  #veil{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(90% 70% at 50% 0%,rgba(201,162,39,.10),transparent 62%),
+               radial-gradient(60% 50% at 88% 30%,rgba(140,106,47,.10),transparent 70%)}
+
+  /* ---------- top bar ---------- */
+  #top{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;
+    padding:calc(16px + env(safe-area-inset-top)) 20px 14px;transition:background .25s var(--ease),border-color .25s var(--ease);
+    border-bottom:1px solid transparent}
+  #top.solid{background:#08080A;border-bottom-color:var(--line)}
+  #brand{font-size:12px;letter-spacing:.3em;font-weight:600}
+  #nav{display:none;gap:30px}
+  #nav a{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);padding:8px 0;border-bottom:1px solid transparent;transition:color .18s,border-color .18s}
+  #nav a:hover,#nav a:focus-visible{color:var(--ink);border-bottom-color:var(--gold)}
+  #gear{width:44px;height:44px;display:grid;place-items:center;background:none;border:0;cursor:pointer;padding:0;color:var(--ink)}
+  #gear .bars{position:relative;width:24px;height:14px;display:block}
+  #gear .b{position:absolute;left:0;height:1.5px;background:currentColor;transition:transform .28s var(--ease),width .28s var(--ease)}
+  #gear .b1{top:2px;width:24px}
+  #gear .b2{top:10px;width:15px}
+  #gear .crack{position:absolute;left:0;top:6px;width:19px;height:1.5px;background:var(--gold);opacity:0;transition:opacity .2s}
+  #gear:hover .b2{width:24px}
+  #gear:hover .crack{opacity:1}
+  @media (min-width:820px){#nav{display:flex}#gear{display:none}}
+
+  /* ---------- menu sheet ---------- */
+  #menu{position:fixed;z-index:40;top:0;right:0;height:100%;width:min(88vw,380px);background:#0D0D10;
+    border-left:1px solid var(--line);transform:translateX(100%);visibility:hidden;transition:transform .34s var(--ease),visibility 0s linear .34s;
+    padding:calc(20px + env(safe-area-inset-top)) 24px 24px;display:flex;flex-direction:column;gap:6px}
+  #menu.on{transform:none;visibility:visible;transition:transform .34s var(--ease),visibility 0s}
+  #mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
+  #mh b{font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim)}
+  #mx{width:40px;height:40px;background:none;border:0;color:var(--ink);font-size:18px;cursor:pointer}
+  .mrow{display:flex;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);
+    font-size:clamp(22px,6vw,30px);font-weight:600;letter-spacing:-.02em;background:none;border-left:0;border-right:0;border-top:0;
+    color:var(--ink);text-align:left;cursor:pointer;width:100%;transition:color .18s,padding-left .22s var(--ease)}
+  .mrow span{font-size:10.5px;letter-spacing:.24em;color:var(--gold);font-weight:500}
+  .mrow:hover,.mrow:focus-visible{color:var(--gold);padding-left:8px}
+  #scrim{position:fixed;inset:0;z-index:35;background:rgba(4,4,6,.6);opacity:0;pointer-events:none;transition:opacity .28s}
+  #scrim.on{opacity:1;pointer-events:auto}
+
+  /* ---------- shell ---------- */
+  main{position:relative;z-index:2}
+  .wrap{width:min(100% - 40px,1180px);margin:0 auto}
+  section{position:relative}
+  .shead{display:flex;align-items:baseline;gap:16px;margin:0 0 clamp(26px,4vw,44px)}
+  .shead .idx{font-size:11px;letter-spacing:.26em;color:var(--gold)}
+  .shead h2{margin:0;font-size:clamp(13px,1.5vw,15px);letter-spacing:.32em;text-transform:uppercase;color:var(--mut);font-weight:600}
+  .shead .rule{flex:1;height:1px;background:var(--line)}
+
+  /* ---------- the intro: his face arrives as numbers ---------- */
+  #intro{position:fixed;inset:0;z-index:45;background-color:#08080A;display:none}
+  #intro.on{display:block}
+  #intro.lift{background-color:transparent;transition:background-color .5s linear}
+  #intro.out{opacity:0;transition:opacity .55s var(--ease)}
+  #intro canvas{position:absolute;inset:0;display:block}
+  .hh{transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .d2{transition-delay:.1s}
+  .d3{transition-delay:.2s}
+  html.intro .hh{opacity:0;transform:translateY(18px)}
+
+  /* ---------- hero ---------- */
+  #hero{min-height:100svh;display:flex;align-items:center;padding:calc(92px + env(safe-area-inset-top)) 0 56px;scroll-margin-top:0}
+  .hgrid{width:min(100% - 40px,1180px);margin:0 auto;display:grid;gap:clamp(24px,4vw,56px);align-items:center}
+  .hgrid > *{min-width:0}
+  .eyebrow{margin:0 0 18px;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+  @media (min-width:820px){.eyebrow{font-size:11.5px;letter-spacing:.28em}}
+  .eyebrow i{font-style:normal;color:var(--dim);padding:0 8px}
+  h1{margin:0;font-size:clamp(46px,12.5vw,150px);line-height:.86;letter-spacing:-.045em;font-weight:800;text-transform:uppercase}
+  h1 span{display:block}
+  h1 .out{color:transparent;-webkit-text-stroke:1.5px rgba(244,237,221,.55)}
+  h1 .ar{font-family:"SF Arabic","Geeza Pro","Noto Naskh Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;
+    font-weight:700;letter-spacing:0;line-height:1.06;text-transform:none}
+  h1 .ar .out{-webkit-text-stroke:1.2px rgba(201,162,39,.62)}
+  .tag{margin:clamp(20px,3vw,30px) 0 0;font-size:clamp(17px,2.1vw,25px);line-height:1.9;color:var(--ink);
+    border-right:2px solid var(--gold);padding-right:16px;max-width:30ch;font-weight:600;text-wrap:balance}
+  .hcta{display:flex;flex-wrap:wrap;gap:14px;margin-top:clamp(26px,3.6vw,40px)}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 22px;border:1px solid var(--gold);
+    font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--ink);
+    background:rgba(201,162,39,.08);transition:background .18s,transform .18s var(--ease),color .18s}
+  .btn:hover{background:var(--gold);color:#08080A}
+  .btn i{font-style:normal;transition:transform .2s var(--ease)}
+  .btn:hover i{transform:translateX(3px)}
+  .ghost{padding:15px 4px;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);
+    border-bottom:1px solid var(--line);transition:color .18s,border-color .18s}
+  .ghost:hover{color:var(--ink);border-bottom-color:var(--gold)}
+  .portrait{position:relative;margin:0;justify-self:center;width:min(84vw,420px);isolation:isolate}
+  .pframe{position:relative;overflow:hidden;
+    -webkit-mask-image:radial-gradient(64% 66% at 50% 40%,#000 46%,rgba(0,0,0,.6) 72%,transparent 94%);
+    mask-image:radial-gradient(64% 66% at 50% 40%,#000 46%,rgba(0,0,0,.6) 72%,transparent 94%)}
+  .pframe img{width:100%;height:auto;display:block;filter:saturate(1.02) contrast(1.04) brightness(1.01);
+    opacity:0;transform:translateY(16px) scale(1.02);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+  .portrait.in .pframe img{opacity:1;transform:none}
+  .stage{position:relative;perspective:1000px;transform-style:preserve-3d}
+  .l{transform-style:preserve-3d;will-change:transform}
+  .l-person{position:relative;transform:translate3d(0,0,0)}
+  .l-halo{position:absolute;inset:-16% -14% -10%;pointer-events:none;
+    -webkit-mask-image:linear-gradient(to bottom,#000 0,#000 62%,transparent 98%);mask-image:linear-gradient(to bottom,#000 0,#000 62%,transparent 98%);
+    background:radial-gradient(44% 40% at 50% 34%,rgba(201,162,39,.42),transparent 68%),
+      radial-gradient(62% 56% at 50% 74%,rgba(140,106,47,.26),transparent 72%)}
+  .l-dust{position:absolute;inset:0;pointer-events:none}
+  .l-dust i{position:absolute;display:block;border-radius:50%;background:radial-gradient(circle,rgba(239,208,122,.85),rgba(201,162,39,0) 70%)}
+  .l-beam{position:absolute;inset:-16% -12%;pointer-events:none;mix-blend-mode:screen}
+  .l-beam b{display:block;width:100%;height:100%;opacity:0;
+    background:linear-gradient(101deg,transparent 30%,rgba(239,208,122,.06) 40%,rgba(239,208,122,.16) 45%,rgba(255,238,190,.5) 50%,rgba(239,208,122,.16) 55%,rgba(239,208,122,.06) 60%,transparent 70%);
+    animation:beamIn 1.5s var(--ease) .2s forwards,beamBreath 8s ease-in-out 1.7s infinite}
+  @keyframes beamIn{from{opacity:0;transform:translate3d(-30%,0,0) scaleY(.88)}to{opacity:.8;transform:translate3d(0,0,0) scaleY(1)}}
+  @keyframes beamBreath{0%,100%{opacity:.5}50%{opacity:.92}}
+  @media (prefers-reduced-motion: reduce){.l-beam b{animation:none;opacity:.6}}
+  .stage.flat .l{transform:none!important}
+  @media (min-width:820px){
+    .hgrid{grid-template-columns:1.12fr .88fr}
+    .portrait{width:min(100%,460px)}
+    .tag{max-width:44ch;font-size:clamp(19px,1.9vw,27px);text-wrap:balance}
+  }
+
+  /* ---------- sections ---------- */
+  .sec{padding:clamp(58px,6.4vw,96px) 0;border-top:1px solid var(--line);scroll-margin-top:84px}
+  /* work */
+  .proj{display:grid;gap:clamp(22px,3vw,44px);border:1px solid var(--line);background:
+    linear-gradient(180deg,rgba(255,255,255,.022),rgba(255,255,255,0));padding:clamp(20px,3vw,40px)}
+  @media (min-width:900px){.proj{grid-template-columns:1fr 1fr;align-items:center}}
+  .ptag{display:inline-block;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);
+    border:1px solid rgba(201,162,39,.4);padding:6px 10px;margin-bottom:18px}
+  
+  .proj p{margin:0 0 24px;color:var(--mut);font-size:clamp(15px,1.5vw,17px);max-width:46ch}
+  .pvis{position:relative;border:1px solid var(--line);background:#0A0A0C;padding:14px}
+  .pvis canvas{display:block;width:100%;height:clamp(180px,26vw,260px)}
+  .pvlabel{position:absolute;right:14px;top:14px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
+
+  /* about */
+  .ablock{max-width:min(100%,820px);margin:0 0 clamp(34px,4.6vw,64px)}
+  .ablock .lead{margin:0 0 14px;font-size:clamp(22px,3.6vw,42px);line-height:1.16;letter-spacing:-.025em;font-weight:600;text-wrap:balance}
+  .ablock p{margin:0;font-size:clamp(15.5px,1.6vw,18px);line-height:1.75;color:var(--mut);white-space:pre-line;text-wrap:pretty}
+  .ablock .close{margin:16px 0 0;font-size:clamp(19px,2.4vw,26px);line-height:1.4;color:var(--ink);font-weight:600;text-wrap:balance}
+  .ablock .n{font-size:10.5px;letter-spacing:.26em;color:var(--gold);display:block;margin-bottom:12px}
+
+  /* contact */
+  #contact .big{margin:0 0 clamp(26px,4vw,44px);font-size:clamp(34px,7.4vw,86px);line-height:.95;letter-spacing:-.04em;font-weight:800;text-wrap:balance}
+  .cgrid{display:grid;gap:clamp(28px,4vw,64px)}
+  @media (min-width:900px){.cgrid{grid-template-columns:1.1fr .9fr}
+    #contact .cgrid > div:first-child{display:flex;flex-direction:column}
+    #contact .cgrid > div:first-child .cmeta{margin-top:auto}}
+  form label{display:block;margin:0 0 16px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+  form input,form textarea{display:block;width:100%;margin-top:8px;background:#0C0C0F;border:1px solid rgba(244,237,221,.24);
+    border-radius:2px;padding:14px;font:inherit;font-size:16px;color:var(--ink);transition:border-color .18s}
+  form input:focus,form textarea:focus{outline:none;border-color:var(--gold)}
+  form textarea{min-height:130px;resize:vertical}
+  form button{margin-top:6px;width:100%;border:1px solid var(--gold);background:rgba(201,162,39,.1);color:var(--ink);
+    padding:16px;font:inherit;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;cursor:pointer;
+    transition:background .18s,color .18s}
+  form button:hover{background:var(--gold);color:#08080A}
+  #cpstatus{margin:14px 0 0;font-size:13px;color:var(--gold);min-height:18px}
+  .clinks{display:flex;flex-wrap:wrap;gap:12px 22px;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+  .clinks a{color:var(--mut);border-bottom:1px solid rgba(201,162,39,.45);padding-bottom:3px;transition:color .18s}
+  .clinks a:hover{color:var(--ink)}
+  .cmeta{margin-top:26px;padding-top:20px;border-top:1px solid var(--line);display:grid;gap:10px;font-size:13px;color:var(--dim)}
+  .cmeta a{color:var(--mut)}
+
+  footer{position:relative;z-index:2;border-top:1px solid var(--line);padding:28px 0 calc(84px + env(safe-area-inset-bottom))}
+  .frow{width:min(100% - 40px,1180px);margin:0 auto;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
+    font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+
+  /* ---------- sound: one icon, its own corner, same hand as the menu ---------- */
+  #tright{display:flex;align-items:center;gap:10px}
+  #sndbtn{position:fixed;z-index:26;left:max(16px,env(safe-area-inset-left));right:auto;
+    bottom:calc(16px + env(safe-area-inset-bottom));width:44px;height:44px;display:grid;place-items:center;padding:0;
+    border-radius:50%;background:rgba(8,8,10,.86);border:1px solid rgba(201,162,39,.38);color:var(--ink);cursor:pointer;
+    -webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);
+    transition:border-color .18s,background .18s,transform .18s var(--ease)}
+  #sndbtn:hover,#sndbtn:focus-visible{border-color:var(--gold);background:rgba(12,12,15,.94)}
+  #sndbtn:active{transform:scale(.94)}
+  #sndbtn svg{width:20px;height:20px;display:block;overflow:visible}
+  #sndbtn .wv,#sndbtn .sl{transition:opacity .18s var(--ease)}
+  #sndbtn .wv{opacity:0}
+  #sndbtn .sl{opacity:1}
+  #sndbtn[aria-pressed="true"]{border-color:var(--gold)}
+  #sndbtn[aria-pressed="true"] .wv{opacity:1}
+  #sndbtn[aria-pressed="true"] .sl{opacity:0}
+  #sndbtn[data-off="1"]{opacity:.6}
+  #sndbtn[data-hide="1"]{opacity:0;transform:translateY(8px) scale(.92);pointer-events:none}
+  /* one soft gold pulse when the page settles: an invitation, once, never again */
+  #sndbtn.glow{animation:sndGlow .9s cubic-bezier(.25,.6,.3,1) 1 both}
+  @keyframes sndGlow{
+    0%{box-shadow:0 0 0 0 rgba(201,162,39,0)}
+    28%{box-shadow:0 0 0 6px rgba(201,162,39,.16),0 0 20px 3px rgba(201,162,39,.22)}
+    100%{box-shadow:0 0 0 16px rgba(201,162,39,0)}
+  }
+  #sndbtn.glow::after{content:"";position:absolute;inset:-1px;border-radius:50%;
+    border:1.5px solid rgba(201,162,39,.55);pointer-events:none;
+    animation:sndPing .9s cubic-bezier(.2,.55,.25,1) 1 both}
+  @keyframes sndPing{
+    0%{transform:scale(1);opacity:0}
+    18%{opacity:.9}
+    70%{opacity:.16}
+    100%{transform:scale(1.95);opacity:0}
+  }
+
+  /* ---------- reveal ---------- */
+  .rv{opacity:0;transform:translateY(18px);transition:opacity .42s var(--ease),transform .42s var(--ease)}
+  .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){
+    .rv{opacity:1;transform:none;transition:none}
+    .portrait img{opacity:1;transform:none;transition:none}
+    #menu{transition:none}
+  }
+  [lang="ar"] .en{display:none}
+  html:not([lang="ar"]) .ar{display:none}
+  .ar{direction:rtl;text-align:right}
+
+  /* ---------- work ---------- */
+  .wsec{border-top:0}
+  .wblock{padding:clamp(46px,6vw,88px) 0;border-top:1px solid var(--line)}
+  .wb1{padding-top:clamp(30px,4vw,60px);border-top:0}
+  .wlabel{display:inline-block;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+  .wname{margin:0;font-size:clamp(40px,9.6vw,116px);line-height:.9;letter-spacing:-.04em;font-weight:800;text-transform:uppercase}
+  .wname i{font-style:normal;color:var(--gold)}
+  .wline{margin:18px 0 clamp(26px,3.4vw,38px);font-size:clamp(16px,1.7vw,20px);color:var(--mut);max-width:44ch}
+  .live{border:1px solid var(--line);background:linear-gradient(180deg,rgba(201,162,39,.07),rgba(201,162,39,0));padding:clamp(18px,2.6vw,30px);margin-bottom:26px}
+  .lrow{display:flex;flex-wrap:wrap;gap:clamp(22px,4vw,60px);align-items:flex-end}
+  .lcell{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .lkey{font-size:10.5px;letter-spacing:.26em;color:var(--gold);unicode-bidi:isolate}
+  .lval{font-size:clamp(46px,11vw,104px);line-height:.92;letter-spacing:-.045em;font-weight:800;font-variant-numeric:tabular-nums;unicode-bidi:isolate;direction:ltr}
+  .lval2{font-size:clamp(26px,4.4vw,46px);line-height:1;letter-spacing:-.03em;font-weight:600;color:var(--mut);font-variant-numeric:tabular-nums;unicode-bidi:isolate;direction:ltr}
+  .lsub{font-size:12px;letter-spacing:.06em;color:var(--dim)}
+  .lmeta{margin:16px 0 0;font-size:12.5px;line-height:1.5;color:var(--dim);border-top:1px solid var(--line);padding-top:12px;direction:ltr;text-align:left}
+  .lmeta bdi{unicode-bidi:isolate;white-space:nowrap}
+  .lmeta .seg{display:inline-block;white-space:nowrap}
+  .lmeta .sep{padding:0 .42em;opacity:.55}
+  [lang="ar"] .lmeta{direction:rtl;text-align:right}
+  [lang="ar"] #nav a,[lang="ar"] .shead h2,[lang="ar"] .wlabel,[lang="ar"] .wname,[lang="ar"] .wsteps b,
+  [lang="ar"] .frow,[lang="ar"] .clinks a,[lang="ar"] form label{letter-spacing:0}
+  [dir="rtl"] .btn i{display:inline-block;transform:scaleX(-1)}
+  #langFoot{display:none;background:none;border:0;padding:0 2px;font:inherit;font-size:10.5px;letter-spacing:.16em;
+    color:var(--dim);cursor:pointer;transition:color .18s}
+  #langFoot:hover,#langFoot:focus-visible{color:var(--ink)}
+  @media (min-width:820px){#langFoot{display:inline}}
+  [lang="ar"] .wsteps{direction:rtl}
+  [lang="ar"] .lrow{direction:rtl}
+  .live[data-state="off"] .lval,.live[data-state="off"] .lval2{color:var(--dim)}
+  .wbody{margin:0 0 clamp(24px,3vw,34px);font-size:clamp(16px,1.7vw,19px);line-height:1.75;color:var(--mut);max-width:58ch}
+  .wbig{margin:0;font-size:clamp(26px,4.6vw,54px);line-height:1.08;letter-spacing:-.03em;font-weight:600;max-width:24ch}
+  .shot{margin:0 auto 22px;max-width:100%}
+  @media (min-width:820px){.shot{max-width:62%}}
+  .frame{position:relative;border:1px solid rgba(201,162,39,.42);border-radius:14px;overflow:hidden;background:#0A0A0C;
+    box-shadow:0 34px 90px -28px rgba(0,0,0,.95),0 8px 26px -12px rgba(0,0,0,.9),0 0 70px -26px rgba(201,162,39,.30)}
+  .fbar{display:flex;align-items:center;gap:10px;padding:9px 13px;background:linear-gradient(180deg,#15151A,#0C0C0F);
+    border-bottom:1px solid rgba(244,237,221,.10)}
+  .dots{display:inline-flex;gap:6px}
+  .dots i{width:8px;height:8px;border-radius:50%;background:rgba(244,237,221,.20)}
+  .dots i:first-child{background:rgba(201,162,39,.55)}
+  .furl{font-size:10.5px;letter-spacing:.1em;color:var(--dim);background:rgba(244,237,221,.05);
+    border:1px solid rgba(244,237,221,.08);border-radius:20px;padding:2px 11px;line-height:1.6}
+  .frame img{display:block;width:100%;height:auto}
+  .wsteps{list-style:none;margin:0 0 clamp(26px,3.4vw,40px);padding:0;display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+  .wsteps li{background:var(--bg);padding:clamp(16px,2.2vw,24px);display:grid;gap:6px}
+  .wsteps b{font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .wsteps span{font-size:clamp(15px,1.6vw,17px);line-height:1.6;color:var(--mut)}
+  @media (min-width:820px){.wsteps{grid-template-columns:repeat(3,1fr)}}
+  .curve{margin:0;border:1px solid var(--line);padding:16px;background:#0A0A0C}
+  .curve svg{display:block;width:100%;height:clamp(120px,18vw,170px)}
+  .curve figcaption{margin-top:10px;font-size:11px;letter-spacing:.14em;color:var(--dim)}
+  .wnext{margin:0;padding:clamp(30px,4vw,52px) 20px;text-align:center;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);border-top:1px solid var(--line)}
+</style>
+<noscript><style>
+  .portrait .pframe img{opacity:1;transform:none}
+  .rv{opacity:1;transform:none}
+  #sndbtn,#gear{display:none}
+</style></noscript>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="veil" aria-hidden="true"></div>
+<div id="intro" aria-hidden="true"><canvas id="introCv"></canvas></div>
+
+<header id="top">
+  <a id="brand" href="#hero">MOHAMED FAYEZ</a>
+  <nav id="nav" aria-label="Sections">
+    <a href="#work"><span class="en">Work</span><span class="ar">العمل</span></a>
+    <a href="#about"><span class="en">About</span><span class="ar">عني</span></a>
+    <a href="#contact"><span class="en">Contact</span><span class="ar">تواصل</span></a>
+  </nav>
+  <div id="tright">
+    <button id="gear" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+      <span class="bars"><span class="b b1"></span><span class="b b2"></span><span class="crack"></span></span>
+    </button>
+  </div>
+</header>
+
+<button id="sndbtn" type="button" aria-pressed="false" aria-label="Sound off">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M4.2 9.4h3.1L11.8 5.6v12.8L7.3 14.6H4.2z"/>
+    <g class="wv"><path d="M15.4 9.5a3.5 3.5 0 0 1 0 5"/><path d="M17.9 7.1a7 7 0 0 1 0 9.8"/></g>
+    <g class="sl"><path d="M15.8 9.6l4.8 4.8"/><path d="M20.6 9.6l-4.8 4.8"/></g>
+  </svg>
+</button>
+
+<div id="scrim"></div>
+<div id="menu" role="dialog" aria-modal="true" aria-label="Menu">
+  <div id="mh"><b><span class="en">Menu</span><span class="ar">القائمة</span></b><button id="mx" aria-label="Close menu">✕</button></div>
+  <a class="mrow" href="#work"><span>01</span><em class="en">Work</em><em class="ar">العمل</em></a>
+  <a class="mrow" href="#about"><span>02</span><em class="en">About</em><em class="ar">عني</em></a>
+  <a class="mrow" href="#contact"><span>03</span><em class="en">Contact</em><em class="ar">تواصل</em></a>
+  <button class="mrow" id="langBtn" aria-pressed="false"><span>04</span><em class="en">العربية</em><em class="ar">English</em></button>
+</div>
+
+<main>
+  <section id="hero">
+    <div class="hgrid">
+      <div>
+        <h1 class="hh"><span class="en"><span>MOHAMED</span><span class="out">FAYEZ</span></span><span class="ar"><span>محمد</span><span class="out">فايز</span></span></h1>
+        <p class="tag hh d2"><span class="en">Most people read numbers. I live in them.</span><span class="ar">معظم الناس يقرؤون الأرقام. أما أنا فأعيش فيها.</span></p>
+        <div class="hcta hh d3">
+          <a class="btn" href="#work"><span class="en">See the work </span><span class="ar">شاهد العمل </span><i>→</i></a>
+          <a class="ghost" href="#contact"><span class="en">Contact</span><span class="ar">تواصل</span></a>
+        </div>
+      </div>
+      <figure class="portrait" id="portrait">
+        <div class="stage" id="stage">
+          <span class="l l-halo" aria-hidden="true"></span>
+          <span class="l l-dust" id="dust" aria-hidden="true"></span>
+          <div class="l l-person">
+            <div class="pframe">
+              <img src="./assets/portrait.webp" alt="Mohamed Fayez" width="530" height="682" fetchpriority="high" decoding="async">
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section id="work" class="sec wsec">
+    <div class="wrap wblock wb1">
+      <div class="shead"><span class="idx">01</span><h2><span class="en">Work</span><span class="ar">العمل</span></h2><span class="rule"></span></div>
+      <span class="wlabel"><span class="en">Project 01 — Live</span><span class="ar">مشروع 01 — أرقام بتحكي · قيد التشغيل</span></span>
+      <h2 class="wname"><span class="en">GOLD <i>&amp;</i> DOLLAR</span><span class="ar">الذهب والدولار</span></h2>
+      <p class="wline"><span class="en">Live gold and dollar prices for Egypt, in one place, with the story behind the number.</span><span class="ar">أسعار الذهب والدولار في مصر لحظة بلحظة، في مكان واحد، ومعها قصة الرقم.</span></p>
+      <div class="live" id="live" data-state="loading" dir="ltr">
+        <div class="lrow">
+          <div class="lcell"><span class="lkey" dir="ltr">USD / EGP</span><b class="lval" id="liveEgp">—</b><span class="lsub"><span class="en">Egyptian pound per dollar</span><span class="ar">جنيه لكل دولار</span></span></div>
+          <div class="lcell"><span class="lkey" dir="ltr">XAU / USD</span><b class="lval2" id="liveXau">—</b><span class="lsub"><span class="en">gold, per ounce</span><span class="ar">الذهب للأونصة</span></span></div>
+        </div>
+        <p class="lmeta" id="liveMeta" role="status" aria-live="polite">Fetching the live rate…</p>
+      </div>
+      <a class="btn" href="https://gold.mofayez.com" target="_blank" rel="noopener"><span class="en">Open the dashboard </span><span class="ar">افتح لوحة الأسعار </span><i>↗</i></a>
+    </div>
+
+    <div class="wrap wblock wb2">
+      <span class="wlabel"><span class="en">The problem</span><span class="ar">المشكلة</span></span>
+      <p class="wbody"><span class="en">Gold is quoted in dollars per ounce. Egypt prices it in pounds per gram. Between those two numbers sit an exchange rate, a market premium and a dealer spread, and each one is published somewhere else, at a different time.</span><span class="ar">يُسعَّر الذهب بالدولار للأونصة، وتُسعّره مصر بالجنيه للجرام. بين الرقمين سعر صرف، وفرق سوق، وفرق تاجر، وكل منها يُعلن في مكان مختلف وفي وقت مختلف.</span></p>
+      <p class="wbig"><span class="en">One price, two currencies, five places to look for it.</span><span class="ar">سعر واحد، عملتان، وخمسة أماكن للبحث عنه.</span></p>
+    </div>
+
+    <div class="wrap wblock wb3">
+      <span class="wlabel"><span class="en">The product</span><span class="ar">المنتج</span></span>
+      <figure class="shot">
+        <div class="frame">
+          <div class="fbar" dir="ltr"><span class="dots"><i></i><i></i><i></i></span><span class="furl">gold.mofayez.com</span></div>
+          <picture>
+            <source media="(max-width:700px)" srcset="./assets/dash-390.webp">
+            <img src="./assets/dash-1280.webp" alt="The gold and dollar dashboard, as it runs live" width="1280" height="754" loading="lazy" decoding="async">
+          </picture>
+        </div>
+      </figure>
+      <a class="btn" href="https://gold.mofayez.com" target="_blank" rel="noopener"><span class="en">Open the dashboard </span><span class="ar">افتح لوحة الأسعار </span><i>↗</i></a>
+    </div>
+
+    <div class="wrap wblock wb4">
+      <span class="wlabel"><span class="en">How it works</span><span class="ar">الطريقة</span></span>
+      <ul class="wsteps">
+        <li><span class="en"><b>Source</b></span><span class="ar"><b>المصدر</b></span><span><span class="en">Gold spot from gold-api, the dollar from open.er-api, Egypt's 21K market from Daleelak.</span><span class="ar">سعر الذهب العالمي من gold-api، والدولار من open.er-api، وسوق الذهب المصري عيار 21 من Daleelak.</span></span></li>
+        <li><span class="en"><b>Refresh</b></span><span class="ar"><b>التحديث</b></span><span><span class="en">Gold every 30 seconds, the dollar every 5 minutes, each stamped with the source's own time.</span><span class="ar">الذهب كل 30 ثانية، والدولار كل 5 دقائق، وكل رقم بجانبه توقيت مصدره.</span></span></li>
+        <li><span class="en"><b>Explanation</b></span><span class="ar"><b>الشرح</b></span><span><span class="en">Every number carries a sentence that says what moved, by how much, and since when.</span><span class="ar">كل رقم تصحبه جملة تبيّن ما تحرّك، وبأي مقدار، ومنذ متى.</span></span></li>
+      </ul>
+      <figure class="curve">
+        <svg id="curve" viewBox="0 0 600 170" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <figcaption><span class="en">USD / EGP · last 90 days · source: frankfurter.dev</span><span class="ar">USD / EGP · آخر 90 يومًا · المصدر: frankfurter.dev</span></figcaption>
+      </figure>
+    </div>
+    <p class="wnext"><span class="en">Next, in progress.</span><span class="ar">التالي قيد التنفيذ.</span></p>
+  </section>
+
+  <section id="about" class="sec">
+    <div class="wrap">
+      <div class="shead"><span class="idx">02</span><h2><span class="en">About</span><span class="ar">عني</span></h2><span class="rule"></span></div>
+
+      <div class="ablock rv">
+        <span class="n">01</span>
+        <p class="lead"><span class="en">A statistics graduate who learned early that the story is always in the numbers.</span><span class="ar">خريج إحصاء، أدركتُ مبكرًا أن القصة كلها في الأرقام.</span></p>
+      </div>
+
+      <div class="ablock rv">
+        <span class="n">02</span>
+        <p class="lead"><span class="en">B.Com in Statistics, English Section, Al-Azhar University, Class of 2024 (Very Good).</span><span class="ar">بكالوريوس تجارة، شعبة اللغة الإنجليزية، تخصص الإحصاء، جامعة الأزهر، دفعة 2024 (تقدير جيد جدًا).</span></p>
+        <p><span class="en">I began in Cairo at a heritage foundation, digitising manuscripts, then worked in administration, including calculating and disbursing staff payroll.
+After graduating I spent over a year abroad in a job far from my field, and used that time to learn statistics and AI on my own.</span><span class="ar">بدأت مسيرتي في القاهرة بمؤسسة تراثية، أعمل على رقمنة المخطوطات، ثم انتقلت إلى الشؤون الإدارية، ومنها حساب رواتب الموظفين وصرفها.
+وبعد التخرج قضيت أكثر من عام في الخارج في عمل بعيد عن مجالي، واستثمرت ذلك الوقت في تعلّم الإحصاء والذكاء الاصطناعي بنفسي.</span></p>
+      </div>
+
+      <div class="ablock rv">
+        <span class="n">03</span>
+        <p class="lead"><span class="en">Question first. Evidence over impressions.</span><span class="ar">السؤال أولًا، والدليل قبل الانطباع.</span></p>
+        <p><span class="en">A good question beats a fast answer. An idea does not convince me until it survives a test.
+Correlation is not causation, and a result is not a fact until I have checked it.
+I do not confuse an idea with a product, or what is finished with what is still being built.</span><span class="ar">السؤال الجيد أهم من الإجابة السريعة، والفكرة لا تقنعني حتى تجتاز الاختبار.
+الارتباط ليس سببية، والنتيجة ليست حقيقة حتى أتحقق منها.
+ولا أخلط بين الفكرة والمنتج، ولا بين ما اكتمل وما لا يزال قيد البناء.</span></p>
+      </div>
+
+      <div class="ablock rv">
+        <span class="n">04</span>
+        <p class="lead"><span class="en">Ideas that get used.</span><span class="ar">أفكار تُستخدم فعلًا.</span></p>
+        <p><span class="en">I create content on economy, technology and fintech, in plain words and real numbers, and I built a live dashboard for gold and dollar prices in Egypt.</span><span class="ar">أصنع محتوى عن الاقتصاد والتكنولوجيا والتقنية المالية، بلغة بسيطة وأرقام حقيقية، وبنيت لوحة مباشرة لأسعار الذهب والدولار في مصر.</span></p>
+      </div>
+
+      <div class="ablock rv">
+        <span class="n">05</span>
+        <p class="lead"><span class="en">Moving from analysis to building systems, where data, AI and fintech meet. In time, a technology company of my own.</span><span class="ar">أنتقل من التحليل إلى بناء الأنظمة، حيث تلتقي البيانات والذكاء الاصطناعي والتمويل الرقمي. وعلى المدى البعيد، شركة تقنية خاصة لي.</span></p>
+        <p class="close"><span class="en">Curiosity is where I begin. Learning is how I grow. Impact is what I pursue.</span><span class="ar">أبدأ بالفضول، وأنمو بالتعلّم، وأسعى لترك أثر.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="sec">
+    <div class="wrap">
+      <div class="shead"><span class="idx">03</span><h2><span class="en">Contact</span><span class="ar">تواصل</span></h2><span class="rule"></span></div>
+      <div class="cgrid">
+        <div class="rv">
+          <h2 class="big"><span class="en">Let's build something meaningful.</span><span class="ar">لنبنِ شيئًا له معنى.</span></h2>
+          <p style="color:var(--mut);margin:0 0 26px;max-width:44ch"><span class="en">Write to me. Every message reaches me directly. No accounts, no newsletters, no tracking.</span><span class="ar">راسلني. كل رسالة تصل إليّ مباشرة. بلا حسابات، ولا نشرات بريدية، ولا تتبّع.</span></p>
+          <div class="clinks">
+            <a href="https://www.linkedin.com/in/mohamed-fayez-ab9626204/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/muhammadfayez01" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.facebook.com/share/1E3fs9mjAc/" target="_blank" rel="noopener">Facebook</a>
+            <a href="https://www.tiktok.com/@fayez.ai" target="_blank" rel="noopener">TikTok</a>
+            <a href="https://www.instagram.com/fayezaii/" target="_blank" rel="noopener">Instagram</a>
+          </div>
+          <div class="cmeta">
+            <span><span class="en">Based in: Egypt</span><span class="ar">مقيم في: مصر</span></span>
+          </div>
+        </div>
+        <div class="rv">
+          <form id="cpf" action="https://formspree.io/f/xwlojwlz" method="POST" novalidate>
+            <label><span class="en">Name</span><span class="ar">الاسم</span><input name="name" type="text" autocomplete="name" required></label>
+            <label><span class="en">Email</span><span class="ar">البريد الإلكتروني</span><input name="email" type="email" autocomplete="email" required></label>
+            <label><span class="en">Subject</span><span class="ar">الموضوع</span><input name="subject" type="text"></label>
+            <label><span class="en">Message</span><span class="ar">الرسالة</span><textarea name="message" rows="5" minlength="10" required></textarea></label>
+            <button type="submit"><span class="en">Send message →</span><span class="ar">أرسل الرسالة ←</span></button>
+            <p id="cpstatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="frow"><span>Mohamed Fayez</span><span id="yr"></span><span><button id="langFoot" type="button"><span class="en">العربية</span><span class="ar">English</span></button> <span style="color:var(--dim)">·</span> <a href="#hero"><span class="en">Back to top ↑</span><span class="ar">إلى الأعلى ↑</span></a></span></div>
+</footer>
+
+<audio id="music" loop preload="none" src="./assets/time.mp3"></audio>
+<script type="module" src="./site.js"></script>
+</body>
+</html>

@@ -323,37 +323,19 @@
   .curve figcaption{margin-top:10px;font-size:11px;letter-spacing:.14em;color:var(--dim)}
   .wnext{margin:0;padding:clamp(30px,4vw,52px) 20px;text-align:center;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);border-top:1px solid var(--line)}
 
-  /* ---------- work samples (on-page, from /work) ---------- */
-  .hstats{display:flex;flex-wrap:wrap;gap:clamp(22px,4vw,60px);align-items:flex-end;border-top:1px solid var(--line);padding-top:clamp(18px,2.4vw,28px);margin-top:clamp(20px,3vw,34px)}
-  .hstats .lval{font-size:clamp(34px,4.6vw,60px)}
-  .hstats .lsub{font-size:12px;letter-spacing:.04em;color:var(--dim);max-width:18ch;line-height:1.5;text-wrap:balance}
-  [lang="ar"] .hstats .lval{text-align:right}
-  [lang="ar"] .lkey .ar{letter-spacing:0;font-size:11.5px}
+  /* ---------- work samples: compact entry on the homepage ---------- */
   .pname{margin:0 0 14px;font-size:clamp(24px,2.7vw,36px);line-height:1.08;letter-spacing:-.02em;font-weight:800;color:var(--ink)}
   [lang="ar"] .pname{letter-spacing:0;line-height:1.35}
-  #work .cards{display:grid;grid-template-columns:1fr;gap:clamp(14px,1.8vw,22px)}
-  @media (min-width:820px){#work .cards{grid-template-columns:repeat(3,1fr)}}
-  #work .card{display:flex;flex-direction:column;border:1px solid var(--line);background:#0A0A0C}
-  #work .cimg{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:1323/1871;padding:0;background:#0C0C0F;border-bottom:1px solid var(--line);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(201,162,39,.16)}
-  #work a.cimg{transition:box-shadow .18s,border-color .18s}
-  #work a.cimg:hover{box-shadow:inset 0 0 0 1px rgba(201,162,39,.5);border-bottom-color:rgba(201,162,39,.5)}
-  #work .cimg img{display:block;width:100%;height:100%;object-fit:cover;border:0;box-shadow:none}
-  #work .cimg.soon{background-image:repeating-linear-gradient(135deg,rgba(244,237,221,.05) 0 1px,transparent 1px 13px)}
-  #work .cimg.soon b{font-size:clamp(34px,4.4vw,54px);font-weight:800;letter-spacing:-.02em;color:rgba(201,162,39,.55)}
-  #work .cbody{display:flex;flex-direction:column;gap:10px;padding:clamp(16px,1.8vw,20px);flex:1}
-  #work .cbody .ptag{margin:0}
-  #work .cbody .pname{font-size:clamp(20px,2.1vw,26px);margin:0}
-  #work .cbody p{margin:0;color:var(--mut);font-size:15px;line-height:1.62}
-  #work .ask{color:var(--mut)}
-  #work .chead{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-  #work .soonnum{display:none;font-weight:800;font-size:16px;letter-spacing:0;color:rgba(201,162,39,.65)}
-  #work .cfoot{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 16px;padding-top:14px;border-top:1px solid var(--line)}
-  #work .cfoot a,#work .cfoot span{white-space:nowrap;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase}
-  #work .cfoot a{color:var(--gold);border-bottom:1px solid rgba(201,162,39,.4);padding-bottom:2px}
-  #work .cfoot span{color:var(--dim)}
-  [lang="ar"] #work .cfoot a,[lang="ar"] #work .cfoot span{letter-spacing:0;font-size:11.5px}
-  #work .note{margin:clamp(20px,2.6vw,28px) 0 0;border:1px solid var(--line);padding:clamp(14px,1.8vw,18px) clamp(16px,2vw,22px);font-size:13px;line-height:1.7;color:var(--dim)}
-  @media (max-width:819px){#work .cimg.soon{display:none}#work .soonnum{display:block}}
+  #samples .entry{display:grid;grid-template-columns:1fr;gap:clamp(22px,3vw,44px);align-items:center}
+  @media (min-width:820px){#samples .entry{grid-template-columns:clamp(150px,17vw,210px) 1fr}}
+  #samples .ecover{border:1px solid var(--line);background:#0C0C0F;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(201,162,39,.16)}
+  #samples .ecover img{display:block;width:100%;height:auto}
+  #samples .etext .pname{font-size:clamp(22px,2.6vw,34px)}
+  #samples .etext .wline{max-width:52ch;margin-bottom:0}
+  #samples .scta{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(20px,2.6vw,28px)}
+  .btn.off{border-color:var(--line);color:var(--dim);background:none;cursor:default}
+  .btn.off:hover{background:none;color:var(--dim)}
+  .btn.off i{transform:none}
 </style>
 <noscript><style>
   .portrait .pframe img{opacity:1;transform:none}
@@ -474,52 +456,18 @@
       </figure>
     </div>
     <div class="wrap wblock wb5" id="samples">
-      <span class="wlabel"><span class="en">Work samples</span><span class="ar">نماذج الأعمال</span></span>
-      <h2 class="wbig"><span class="en">What the work looks like</span><span class="ar">كيف يبدو العمل</span></h2>
-      <p class="wbody" style="margin-top:clamp(18px,2.6vw,30px)"><span class="en">Three samples. Each one answers a question a buyer actually asks: can you clean my file, can you turn it into a report, can you keep it updated. Every sample comes with the reasoning written down, not only the charts.</span><span class="ar">ثلاثة نماذج، كل نموذج منها يجيب عن سؤال يطرحه العميل فعلًا: هل تنظّف ملفي؟ وهل تحوّله إلى تقرير؟ وهل تتابعه كل شهر؟ ومع كل نموذج سبب كل قرار مكتوب، لا الرسوم وحدها.</span></p>
-      <div class="hstats">
-        <div class="lcell"><span class="lkey"><span class="en">ROWS</span><span class="ar">الصفوف</span></span><b class="lval">541,909</b><span class="lsub"><span class="en">rows in, 522,537 clean</span><span class="ar">صفًا في الملف الخام، و522,537 بعده</span></span></div>
-        <div class="lcell"><span class="lkey"><span class="en">DECISIONS</span><span class="ar">القرارات</span></span><b class="lval">8</b><span class="lsub"><span class="en">each with its reason</span><span class="ar">كل قرار بسببه وبديله</span></span></div>
-        <div class="lcell"><span class="lkey"><span class="en">PAGES</span><span class="ar">الصفحات</span></span><b class="lval">15</b><span class="lsub"><span class="en">one sample, read fully</span><span class="ar">نموذج واحد كامل</span></span></div>
+      <div class="entry">
+        <div class="ecover"><img src="./assets/samples/data-cleaning-cover.png" alt="" width="676" height="956" loading="lazy" decoding="async"></div>
+        <div class="etext">
+          <h2 class="pname"><span class="en">Data cleaning, end to end</span><span class="ar">تنظيف بيانات مبيعات من البداية إلى النهاية</span></h2>
+          <p class="wline"><span class="en">541,909 rows in, 522,537 clean. Eight cleaning decisions, each with its reason, the alternative I rejected and the rows it touched. Fifteen pages, read in one sitting.</span><span class="ar">541,909 صفًا في الملف الخام، و522,537 بعد التنظيف. ثمانية قرارات، كل قرار موثّق بسببه والبديل الذي رفضته وعدد الصفوف التي مسّها. خمسة عشر صفحة تُقرأ في جلسة واحدة.</span></p>
+          <div class="scta">
+            <span class="btn off" aria-disabled="true"><span class="en">Open the sample </span><span class="ar">افتح النموذج </span><i>↗</i></span>
+            <a class="btn ar" href="/work/"><span class="ar">شوف كل الأعمال </span><i>→</i></a>
+            <a class="btn en" href="/work/en/"><span class="en">See all the work </span><i>→</i></a>
+          </div>
+        </div>
       </div>
-      <div class="cards">
-
-        <article class="card">
-          <div class="cimg" aria-disabled="true"><img src="./assets/samples/data-cleaning-cover.png" alt=""></div>
-          <div class="cbody">
-            <span class="ptag"><span class="en">Sample 01 · Data cleaning</span><span class="ar">نموذج 01 · تنظيف البيانات</span></span>
-            <h2 class="pname"><span class="en">Data cleaning, end to end</span><span class="ar">تنظيف بيانات مبيعات من البداية إلى النهاية</span></h2>
-            <p><span class="en">541,909 rows in, 522,537 clean. Eight cleaning decisions, each with its reason, the alternative I rejected and the rows it touched. Fifteen pages, read in one sitting.</span><span class="ar">541,909 صفًا في الملف الخام، و522,537 بعد التنظيف. ثمانية قرارات، كل قرار موثّق بسببه والبديل الذي رفضته وعدد الصفوف التي مسّها. خمسة عشر صفحة تُقرأ في جلسة واحدة.</span></p>
-            <p class="ask"><span class="en">Ask for the PDF and I will send it with the working file and the cleaning log on request.</span><span class="ar">اطلب النموذج وأُرسله إليك، ومعه ملف العمل وسجل التنظيف عند الطلب.</span></p>
-            <div class="cfoot">
-              <a aria-disabled="true"><span class="en">Open the sample ↗</span><span class="ar">افتح النموذج ↗</span></a>
-              <span><span class="en">PDF · 15 pages</span><span class="ar">15 صفحة</span></span>
-            </div>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="cimg soon"><b>02</b></div>
-          <div class="cbody">
-            <div class="chead"><span class="ptag"><span class="en">Sample 02 · Monthly report</span><span class="ar">نموذج 02 · تقرير شهري</span></span><b class="soonnum">02</b></div>
-            <h2 class="pname"><span class="en">Monthly sales report</span><span class="ar">تقرير مبيعات شهري</span></h2>
-            <p><span class="en">From a raw sheet to a short report a manager can read in five minutes, with three recommendations he can act on. Built from the same cleaned file.</span><span class="ar">من جدول خام إلى تقرير قصير يقرأه المدير في خمس دقائق، وفيه ثلاث توصيات قابلة للتنفيذ. مبني من الملف النظيف نفسه.</span></p>
-            <div class="cfoot"><span><span class="en">In preparation</span><span class="ar">قيد الإعداد</span></span></div>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="cimg soon"><b>03</b></div>
-          <div class="cbody">
-            <div class="chead"><span class="ptag"><span class="en">Sample 03 · Dashboard</span><span class="ar">نموذج 03 · لوحة متابعة</span></span><b class="soonnum">03</b></div>
-            <h2 class="pname"><span class="en">Tracking dashboard on Excel / Power BI</span><span class="ar">لوحة متابعة على <span dir="ltr" style="white-space:nowrap">Excel / Power BI</span></span></h2>
-            <p><span class="en">The same numbers, kept live and readable at a glance, from one screen.</span><span class="ar">الأرقام نفسها، لكنها محدّثة ومقروءة من نظرة واحدة، من شاشة واحدة.</span></p>
-            <div class="cfoot"><span><span class="en">In preparation</span><span class="ar">قيد الإعداد</span></span></div>
-          </div>
-        </article>
-
-      </div>
-      <p class="note"><span class="en">All samples use illustrative public data and are not client work; each sample belongs to Mohamed Fayez, and the working files and the cleaning log are available on request.</span><span class="ar">كل النماذج مبنية على بيانات توضيحية من مصادر عامة وليست عمل عميل، وكل نموذج منها يخص محمد فايز، وملفاته وسجل التنظيف متاحان عند الطلب.</span></p>
     </div>
 
     <p class="wnext"><span class="en">Next, in progress.</span><span class="ar">التالي قيد التنفيذ.</span></p>

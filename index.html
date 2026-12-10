@@ -340,11 +340,39 @@
   .btn.off{border-color:var(--line);color:var(--dim);background:none;cursor:default}
   .btn.off:hover{background:none;color:var(--dim)}
   .btn.off i{transform:none}
+  /* ---------- 90-day comparison ---------- */
+  .wbc{padding:clamp(46px,6vw,88px) 0;border-top:1px solid var(--line)}
+  .cmp{border:1px solid var(--line);background:linear-gradient(180deg,rgba(201,162,39,.06),rgba(201,162,39,0));padding:clamp(16px,2.4vw,26px)}
+  .cmphead{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-bottom:10px}
+  .cmplegend{display:inline-flex;align-items:center;gap:9px;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
+  .cmplegend i{display:block;width:26px;height:0;border-top:2px solid var(--gold)}
+  .cmplegend.usd i{border-top:2px dashed rgba(244,237,221,.92)}
+  .cmpwin{margin-inline-start:auto;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+  .cmpbox{position:relative;width:100%}
+  .cmpbox svg{display:block;width:100%;height:auto;overflow:visible}
+  .cmpline{margin:16px 0 0;font-size:clamp(15px,1.6vw,17px);line-height:1.6;color:var(--ink)}
+  .cmptab{margin:16px 0 0;display:grid;gap:7px;border-top:1px solid var(--line);padding-top:14px}
+  /* a fixed three-column grid, so the change column lands on one edge in both rows */
+  .cmprow{display:grid;grid-template-columns:112px auto 1fr;align-items:baseline;column-gap:10px;font-size:12.5px;color:var(--dim)}
+  .cmprow .n{color:var(--ink);font-weight:600}
+  .cmprow .nums{display:inline-flex;align-items:baseline;gap:8px;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+  .cmprow .arrow{color:var(--copper)}
+  .cmprow .p{justify-self:end;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;font-weight:600;color:var(--ink)}
+  .cmpmeta{margin:12px 0 0;font-size:11px;line-height:1.6;letter-spacing:.04em;color:var(--dim)}
+  @media (max-width:819px){.cmpmeta{font-size:10.5px}}
+  .nw{white-space:nowrap}
+  .cmpmeta .nwl{display:block}
+  .cmpstale{margin:8px 0 0;font-size:11px;line-height:1.6;letter-spacing:.04em;color:rgba(201,162,39,.9)}
+  @media (max-width:819px){
+    .cmprow{grid-template-columns:auto auto 1fr;font-size:12px;column-gap:8px}
+    .cmprow .p{justify-self:end}
+  }
 </style>
 <noscript><style>
   .portrait .pframe img{opacity:1;transform:none}
   .rv{opacity:1;transform:none}
   #sndbtn,#gear{display:none}
+
 </style></noscript>
 </head>
 <body>
@@ -425,6 +453,24 @@
         <p class="lmeta" id="liveMeta" role="status" aria-live="polite">Fetching the live rate…</p>
       </div>
       <a class="btn" href="https://gold.mofayez.com" target="_blank" rel="noopener"><span class="en">Open the dashboard </span><span class="ar">افتح لوحة الأسعار </span><i>↗</i></a>
+    </div>
+
+    <div class="wrap wblock wbc" id="compare">
+      <span class="wlabel"><span class="en">The comparison</span><span class="ar">المقارنة</span></span>
+      <div class="cmp">
+        <div class="cmphead">
+          <span class="cmplegend gold"><i></i><span class="en">Gold in pounds</span><span class="ar">الذهب بالجنيه</span></span>
+          <span class="cmplegend usd"><i></i><span class="en">The dollar</span><span class="ar">الدولار</span></span>
+          <span class="cmpwin"><span class="en">Last 90 days · first day = 100</span><span class="ar">آخر 90 يوم · أول يوم = 100</span></span>
+        </div>
+        <div class="cmpbox" id="cmpBox" dir="ltr">
+          <svg id="cmpSvg" role="img" aria-label="Last 90 days, gold in pounds against the dollar"></svg>
+        </div>
+        <p class="cmpline" id="cmpLine" role="status" aria-live="polite"></p>
+        <div class="cmptab" id="cmpTab"></div>
+        <p class="cmpmeta" id="cmpMeta"></p>
+        <p class="cmpstale" id="cmpStale" hidden></p>
+      </div>
     </div>
 
     <div class="wrap wblock wb2">
@@ -569,5 +615,6 @@ I do not confuse an idea with a product, or what is finished with what is still 
 
 <audio id="music" loop preload="none" src="./assets/time.mp3"></audio>
 <script type="module" src="./site.js"></script>
+<script type="module" src="./compare.js"></script>
 </body>
 </html>

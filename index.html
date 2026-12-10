@@ -322,9 +322,6 @@
   .wsteps b{font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);font-weight:600}
   .wsteps span{font-size:clamp(15px,1.6vw,17px);line-height:1.6;color:var(--mut)}
   @media (min-width:820px){.wsteps{grid-template-columns:repeat(3,1fr)}}
-  .curve{margin:0;border:1px solid var(--line);padding:16px;background:#0A0A0C}
-  .curve svg{display:block;width:100%;height:clamp(120px,18vw,170px)}
-  .curve figcaption{margin-top:10px;font-size:11px;letter-spacing:.14em;color:var(--dim)}
   .wnext{margin:0;padding:clamp(30px,4vw,52px) 20px;text-align:center;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);border-top:1px solid var(--line)}
 
   /* ---------- work samples: compact entry on the homepage ---------- */
@@ -455,24 +452,6 @@
       <a class="btn" href="https://gold.mofayez.com" target="_blank" rel="noopener"><span class="en">Open the dashboard </span><span class="ar">افتح لوحة الأسعار </span><i>↗</i></a>
     </div>
 
-    <div class="wrap wblock wbc" id="compare">
-      <span class="wlabel"><span class="en">The comparison</span><span class="ar">المقارنة</span></span>
-      <div class="cmp">
-        <div class="cmphead">
-          <span class="cmplegend gold"><i></i><span class="en">Gold in pounds</span><span class="ar">الذهب بالجنيه</span></span>
-          <span class="cmplegend usd"><i></i><span class="en">The dollar</span><span class="ar">الدولار</span></span>
-          <span class="cmpwin"><span class="en">Last 90 days · first day = 100</span><span class="ar">آخر 90 يوم · أول يوم = 100</span></span>
-        </div>
-        <div class="cmpbox" id="cmpBox" dir="ltr">
-          <svg id="cmpSvg" role="img" aria-label="Last 90 days, gold in pounds against the dollar"></svg>
-        </div>
-        <p class="cmpline" id="cmpLine" role="status" aria-live="polite"></p>
-        <div class="cmptab" id="cmpTab"></div>
-        <p class="cmpmeta" id="cmpMeta"></p>
-        <p class="cmpstale" id="cmpStale" hidden></p>
-      </div>
-    </div>
-
     <div class="wrap wblock wb2">
       <span class="wlabel"><span class="en">The problem</span><span class="ar">المشكلة</span></span>
       <p class="wbody"><span class="en">Gold is quoted in dollars per ounce. Egypt prices it in pounds per gram. Between those two numbers sit an exchange rate, a market premium and a dealer spread, and each one is published somewhere else, at a different time.</span><span class="ar">يُسعَّر الذهب بالدولار للأونصة، وتُسعّره مصر بالجنيه للجرام. بين الرقمين سعر صرف، وفرق سوق، وفرق تاجر، وكل منها يُعلن في مكان مختلف وفي وقت مختلف.</span></p>
@@ -500,10 +479,23 @@
         <li><span class="en"><b>Refresh</b></span><span class="ar"><b>التحديث</b></span><span><span class="en">Gold every 30 seconds. The dollar is a daily reference rate that changes once a day, however often the page asks for it. Each number carries its source's own timestamp.</span><span class="ar">الذهب كل 30 ثانية. والدولار سعر مرجعي يومي يتغيّر مرة واحدة في اليوم، مهما تكرر الطلب عليه. وكل رقم بتاريخ مصدره.</span></span></li>
         <li><span class="en"><b>Explanation</b></span><span class="ar"><b>الشرح</b></span><span><span class="en">Every number carries a sentence that says what moved, by how much, and since when.</span><span class="ar">كل رقم تصحبه جملة تبيّن ما تحرّك، وبأي مقدار، ومنذ متى.</span></span></li>
       </ul>
-      <figure class="curve">
-        <svg id="curve" viewBox="0 0 600 170" preserveAspectRatio="none" aria-hidden="true"></svg>
-        <figcaption><span class="en">USD / EGP · last 90 days</span><span class="ar">USD / EGP · آخر 90 يومًا</span></figcaption>
-      </figure>
+      <div class="wbc" id="compare">
+        <span class="wlabel"><span class="en">The comparison</span><span class="ar">المقارنة</span></span>
+        <div class="cmp">
+          <div class="cmphead">
+            <span class="cmplegend gold"><i></i><span class="en">Gold in pounds</span><span class="ar">الذهب بالجنيه</span></span>
+            <span class="cmplegend usd"><i></i><span class="en">The dollar</span><span class="ar">الدولار</span></span>
+            <span class="cmpwin"><span class="en">Last 90 days · first day = 100</span><span class="ar">آخر 90 يوم · أول يوم = 100</span></span>
+          </div>
+          <div class="cmpbox" id="cmpBox" dir="ltr">
+            <svg id="cmpSvg" role="img" aria-label="Last 90 days, gold in pounds against the dollar"></svg>
+          </div>
+          <p class="cmpline" id="cmpLine" role="status" aria-live="polite"></p>
+          <div class="cmptab" id="cmpTab"></div>
+          <p class="cmpmeta" id="cmpMeta"></p>
+          <p class="cmpstale" id="cmpStale" hidden></p>
+        </div>
+      </div>
     </div>
     <div class="wrap wblock wb5" id="samples">
       <div class="entry">

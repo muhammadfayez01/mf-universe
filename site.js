@@ -31,7 +31,7 @@ var at=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)
     render();
   }
   function render(){
-    var parts=[];
+    var gm=E("#liveMetaGold"),um=E("#liveMetaUsd");
     function old(d){var t=d?d.getTime():0;return !t||Date.now()-t>WINDOW}
     if(last.usd!==null)egp.textContent=last.usd.toFixed(2);
     if(last.gold!==null)xau.textContent="$"+Math.round(last.gold).toLocaleString("en-US");
@@ -42,20 +42,17 @@ var at=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)
     var goldOld=last.gold!==null&&(!last.goldAt||Date.now()-last.goldAt.getTime()>WINDOW);
     box.dataset.state=goldOld?"off":"ok";
     meta.textContent="";
-    var dot=document.createElement("span");dot.className="pulse";meta.appendChild(dot);
-    if(last.gold!==null){
+    if(gm)gm.textContent="";if(um)um.textContent="";
+    if(last.gold!==null&&gm){
+      var dot=document.createElement("span");dot.className="pulse";gm.appendChild(dot);
       var live=last.srcG!=="file"&&!old(last.goldAt);
       var lbl=live?H("Gold live","\u0627\u0644\u0630\u0647\u0628 \u0645\u0628\u0627\u0634\u0631"):H("Gold saved","\u0627\u0644\u0630\u0647\u0628 \u0645\u062D\u0641\u0648\u0638");
       if(!live&&old(last.goldAt))lbl+=H(" (over 30 min old)"," (\u0623\u0642\u062F\u0645 \u0645\u0646 30 \u062F\u0642\u064A\u0642\u0629)");
-      parts.push(lbl+" "+tStamp(last.goldAt));
+      gm.appendChild(document.createTextNode(lbl+" "+tStamp(last.goldAt)));
     }
-    if(last.usd!==null){
-      parts.push((last.srcU!=="file"?H("dollar: daily source","\u0627\u0644\u062F\u0648\u0644\u0627\u0631: \u0645\u0635\u062F\u0631 \u064A\u0648\u0645\u064A"):H("dollar saved","\u0627\u0644\u062F\u0648\u0644\u0627\u0631 \u0645\u062D\u0641\u0648\u0638"))+" "+tStamp(last.usdAt));
+    if(last.usd!==null&&um){
+      um.textContent=(last.srcU!=="file"?H("dollar: daily source","\u0627\u0644\u062F\u0648\u0644\u0627\u0631: \u0645\u0635\u062F\u0631 \u064A\u0648\u0645\u064A"):H("dollar saved","\u0627\u0644\u062F\u0648\u0644\u0627\u0631 \u0645\u062D\u0641\u0648\u0638"))+" "+tStamp(last.usdAt);
     }
-    parts.forEach(function(txt,idx){
-      if(idx){var sep=document.createElement("span");sep.className="d";sep.textContent=" \xB7 ";meta.appendChild(sep)}
-      var sp=document.createElement("span");sp.textContent=txt;meta.appendChild(sp);
-    });
   }
   document.addEventListener("mf:lang",render);
   var started=false;

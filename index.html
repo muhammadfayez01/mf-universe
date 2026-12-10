@@ -285,6 +285,10 @@
   .lmeta .t{color:var(--ink);font-weight:600}
   .lmeta .d{color:var(--dim)}
   [lang="ar"] .lmeta{direction:rtl}
+  .lmetac{display:flex;align-items:center;gap:8px;font-size:13px;line-height:1.5;color:var(--mut)}
+  .lmetac .pulse{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(201,162,39,.16);flex:none}
+  [lang="ar"] .lmetac{direction:rtl}
+  .lmeta:empty{display:none}
   [lang="ar"] #nav a,[lang="ar"] .shead h2,[lang="ar"] .wlabel,[lang="ar"] .wname,[lang="ar"] .wsteps b,
   [lang="ar"] .frow,[lang="ar"] .clinks a,[lang="ar"] form label{letter-spacing:0}
   [dir="rtl"] .btn i{display:inline-block;transform:scaleX(-1)}
@@ -415,8 +419,8 @@
       <p class="wline"><span class="en">Live gold and dollar prices for Egypt, in one place, with the story behind the number.</span><span class="ar">أسعار الذهب والدولار في مصر لحظة بلحظة، في مكان واحد، ومعها قصة الرقم.</span></p>
       <div class="live" id="live" data-state="loading" dir="ltr">
         <div class="lrow">
-          <div class="lcell"><span class="lkey" dir="ltr">USD / EGP</span><b class="lval" id="liveEgp">—</b><span class="lsub"><span class="en">Egyptian pound per dollar</span><span class="ar">جنيه لكل دولار</span></span></div>
-          <div class="lcell"><span class="lkey" dir="ltr">XAU / USD</span><b class="lval2" id="liveXau">—</b><span class="lsub"><span class="en">gold, per ounce</span><span class="ar">الذهب للأونصة</span></span></div>
+          <div class="lcell"><span class="lkey" dir="ltr">USD / EGP</span><b class="lval" id="liveEgp">—</b><span class="lsub"><span class="en">Egyptian pound per dollar</span><span class="ar">جنيه لكل دولار</span></span><span class="lmetac" id="liveMetaUsd"></span></div>
+          <div class="lcell"><span class="lkey" dir="ltr">XAU / USD</span><b class="lval2" id="liveXau">—</b><span class="lsub"><span class="en">gold, per ounce</span><span class="ar">الذهب للأونصة</span></span><span class="lmetac" id="liveMetaGold"></span></div>
         </div>
         <p class="lmeta" id="liveMeta" role="status" aria-live="polite">Fetching the live rate…</p>
       </div>

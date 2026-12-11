@@ -350,6 +350,17 @@
 #projects .cfoot a{color:var(--gold);border-bottom:1px solid rgba(201,162,39,.4);padding-bottom:2px}
 #projects .cfoot span{color:var(--dim)}
 [lang="ar"] #projects .cfoot a,[lang="ar"] #projects .cfoot span{letter-spacing:0;font-size:11.5px}
+/* ---------- contact band ---------- */
+.ctaband{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 26px;
+  margin-top:clamp(22px,2.8vw,30px);padding-top:clamp(18px,2.2vw,24px);border-top:1px solid var(--line)}
+.ctaband p{margin:0;font-size:clamp(17px,1.9vw,22px);font-weight:600;color:var(--ink)}
+.ctaband .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border:1px solid var(--gold);
+  color:var(--gold);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;
+  transition:background .18s var(--ease),color .18s var(--ease)}
+.ctaband .btn:hover{background:var(--gold);color:#08080A}
+.ctaband .btn i{font-style:normal;transition:transform .2s var(--ease)}
+.ctaband .btn:hover i{transform:translateX(3px)}
+[lang="ar"] .ctaband .btn{letter-spacing:0;font-size:13px;text-transform:none}
 #projects .note{margin:clamp(20px,2.6vw,28px) 0 0;border:1px solid var(--line);padding:clamp(14px,1.8vw,18px) clamp(16px,2vw,22px);font-size:13px;line-height:1.7;color:var(--dim)}
 [lang="ar"] .lkey .ar{letter-spacing:0;font-size:11.5px}
 [lang="ar"] .hstats .lval{text-align:right}
@@ -424,7 +435,7 @@
         <div class="cbody">
           <div class="chead"><span class="ptag"><span class="en">Sample 02 · Monthly report</span><span class="ar">نموذج 02 · تقرير شهري</span></span><b class="soonnum">02</b></div>
           <h2 class="pname"><span class="en">Monthly sales report</span><span class="ar">تقرير مبيعات شهري</span></h2>
-          <p><span class="en">From a raw sheet to a short report a manager can read in five minutes, with three recommendations he can act on. Built from the same cleaned file.</span><span class="ar">من جدول خام إلى تقرير قصير يقرأه المدير في خمس دقائق، وفيه ثلاث توصيات قابلة للتنفيذ. مبني من الملف النظيف نفسه.</span></p>
+          <p><span class="en">From a raw sheet to a short report a manager can read in five minutes, with three recommendations he can act on. Built from the same cleaned file.</span><span class="ar">من جدول خام إلى تقرير قصير يقرأه المدير في خمس دقائق، وفيه ثلاث توصيات قابلة للتنفيذ. مبنيّ من الملف النظيف نفسه.</span></p>
           <div class="cfoot"><span><span class="en">In preparation</span><span class="ar">قيد الإعداد</span></span></div>
         </div>
       </article>
@@ -440,7 +451,11 @@
       </article>
 
     </div>
-    <p class="note"><span class="en">All samples use illustrative public data and are not client work; each sample belongs to Mohamed Fayez, and the working files and the cleaning log are available on request.</span><span class="ar">كل النماذج مبنية على بيانات توضيحية من مصادر عامة وليست عمل عميل، وكل نموذج منها يخص محمد فايز، وملفاته وسجل التنظيف متاحان عند الطلب.</span></p>
+    <div class="ctaband">
+      <p><span class="en">Let's work together.</span><span class="ar">لنبدأ العمل معًا.</span></p>
+      <a class="btn" href="/#contact"><span class="en">Contact me </span><span class="ar">تواصل معي </span><i>→</i></a>
+    </div>
+    <p class="note"><span class="en">All samples use illustrative public data and are not client work; each sample belongs to Mohamed Fayez, and the working files and the cleaning log are available on request.</span><span class="ar">كل النماذج مبنية على بيانات توضيحية من مصادر عامة وليست أعمال عميل، وكل نموذج منها يخص محمد فايز، وملفاته وسجل التنظيف متاحان عند الطلب.</span></p>
   </div>
 </section>
 </main>

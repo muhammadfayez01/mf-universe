@@ -180,7 +180,7 @@
     svgEl.setAttribute('width', W);
     svgEl.setAttribute('height', H);
     svgEl.setAttribute('aria-label', ar
-      ? 'رسم بياني لآخر 90 يوم: الذهب بالجنيه والدولار، الاتنين متسجلين على 100 في أول يوم'
+      ? 'رسم بياني لآخر 90 يومًا: الذهب بالجنيه والدولار، كلاهما عند 100 في اليوم الأول'
       : 'Line chart of the last 90 days: gold in pounds and the dollar, both indexed to 100 on the first day');
     while (svgEl.firstChild) svgEl.removeChild(svgEl.firstChild);
 
@@ -526,7 +526,7 @@
     tabEl.textContent = '';
     metaEl.textContent = '';
     lineEl.textContent = isAr()
-      ? 'الرسم مش لاقي التاريخ اليومي دلوقتي.'
+      ? 'لا يتوفر السجل اليومي للرسم حاليًا.'
       : 'The chart could not get the daily history just now.';
   }
 

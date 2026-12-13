@@ -214,6 +214,21 @@
   .clinks a:hover{color:var(--ink)}
   .cmeta{margin-top:26px;padding-top:20px;border-top:1px solid var(--line);display:grid;gap:10px;font-size:13px;color:var(--dim)}
   .cmeta a{color:var(--mut)}
+  /* email line: contact + footer */
+  .cmail{margin:0 0 26px;max-width:44ch;line-height:1.45}
+  .cmail .cl{color:var(--mut);font-size:clamp(15.5px,1.6vw,18px)}
+  .cmail .ma{color:var(--ink);font-size:clamp(16.5px,2.05vw,21px);font-weight:600;direction:ltr;unicode-bidi:isolate;
+    text-decoration:none;border-bottom:1px solid rgba(201,162,39,.45);padding-bottom:2px;word-break:break-word;
+    transition:color .18s,border-color .18s}
+  .cmail .ma:hover,.cmail .ma:focus-visible{color:var(--gold);border-color:var(--gold)}
+  .cmail .note{display:block;margin-top:8px;font-size:12.5px;line-height:1.5;color:var(--dim)}
+  .fmail{width:min(100% - 40px,1180px);margin:0 auto 16px;line-height:1.6;color:var(--mut)}
+  .fmail .flabel{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+  .fmail .ma{color:var(--ink);font-size:13px;direction:ltr;unicode-bidi:isolate;text-decoration:none;word-break:break-word;
+    border-bottom:1px solid rgba(201,162,39,.45);padding-bottom:1px;transition:color .18s,border-color .18s}
+  .fmail .ma:hover,.fmail .ma:focus-visible{color:var(--gold);border-color:var(--gold)}
+  .fmail .note{display:block;margin-top:5px;font-size:11px;letter-spacing:.1em;color:var(--dim)}
+  [lang="ar"] .fmail .flabel,[lang="ar"] .fmail .note{letter-spacing:0}
 
   footer{position:relative;z-index:2;border-top:1px solid var(--line);padding:28px 0 calc(84px + env(safe-area-inset-bottom))}
   .frow{width:min(100% - 40px,1180px);margin:0 auto;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
@@ -574,6 +589,7 @@ I do not confuse an idea with a product, or what is finished with what is still 
         <div class="rv">
           <h2 class="big"><span class="en">Let's build something meaningful.</span><span class="ar">لنبنِ شيئًا له معنى.</span></h2>
           <p style="color:var(--mut);margin:0 0 26px;max-width:44ch"><span class="en">Write to me. Every message reaches me directly. No accounts, no newsletters, no tracking.</span><span class="ar">راسلني. كل رسالة تصل إليّ مباشرة. بلا حسابات، ولا نشرات بريدية، ولا تتبّع.</span></p>
+          <p class="cmail"><span class="cl"><span class="en">Email me at: </span><span class="ar">راسلني على: </span></span><a class="ma" href="mailto:mohamedfayezai@gmail.com">mohamedfayezai@gmail.com</a><span class="note"><span class="en">I usually reply within hours.</span><span class="ar">عادةً برد خلال ساعات.</span></span></p>
           <a class="btn cvbtn" href="./assets/Mohamed_Fayez_Data_Analyst_Web.pdf" download="Mohamed_Fayez_Data_Analyst_Web.pdf" target="_blank" rel="noopener" style="margin:0 0 22px;align-self:flex-start"><span class="en">Download CV (PDF) </span><span class="ar">تحميل السيرة الذاتية (PDF) </span><i>↓</i></a>
           <div class="clinks">
             <a href="https://www.linkedin.com/in/mohamed-fayez-ab9626204/" target="_blank" rel="noopener">LinkedIn</a>
@@ -603,6 +619,7 @@ I do not confuse an idea with a product, or what is finished with what is still 
 </main>
 
 <footer>
+  <div class="fmail"><span class="flabel"><span class="en">Email me at:</span><span class="ar">راسلني على:</span></span> <a class="ma" href="mailto:mohamedfayezai@gmail.com">mohamedfayezai@gmail.com</a><span class="note"><span class="en">I usually reply within hours.</span><span class="ar">عادةً برد خلال ساعات.</span></span></div>
   <div class="frow"><span>Mohamed Fayez</span><span id="yr"></span><span><button id="langFoot" type="button"><span class="en">العربية</span><span class="ar">English</span></button> <span style="color:var(--dim)">·</span> <a href="#hero"><span class="en">Back to top ↑</span><span class="ar">إلى الأعلى ↑</span></a></span></div>
 </footer>
 

@@ -127,6 +127,8 @@
   h1 .ar .out{-webkit-text-stroke:1.2px rgba(201,162,39,.62)}
   .tag{margin:clamp(20px,3vw,30px) 0 0;font-size:clamp(17px,2.1vw,25px);line-height:1.9;color:var(--ink);
     border-right:2px solid var(--gold);padding-right:16px;max-width:30ch;font-weight:600;text-wrap:balance}
+  .hdesc{margin:clamp(12px,1.6vw,18px) 0 0;padding-right:18px;max-width:52ch;
+    font-size:clamp(14px,1.35vw,17px);line-height:1.85;color:var(--mut);font-weight:400;text-wrap:pretty}
   .hcta{display:flex;flex-wrap:wrap;gap:14px;margin-top:clamp(26px,3.6vw,40px)}
   .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 22px;border:1px solid var(--gold);
     font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--ink);
@@ -134,6 +136,8 @@
   .btn:hover{background:var(--gold);color:#08080A}
   .btn i{font-style:normal;transition:transform .2s var(--ease)}
   .btn:hover i{transform:translateX(3px)}
+  .btn.btn-alt{border-color:var(--line);background:none;color:var(--mut)}
+  .btn.btn-alt:hover{background:rgba(201,162,39,.10);color:var(--ink);border-color:var(--gold)}
   .ghost{padding:15px 4px;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);
     border-bottom:1px solid var(--line);transition:color .18s,border-color .18s}
   .ghost:hover{color:var(--ink);border-bottom-color:var(--gold)}
@@ -371,10 +375,10 @@
   .cmprow .nums{display:inline-flex;align-items:baseline;gap:8px;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
   .cmprow .arrow{color:var(--copper)}
   .cmprow .p{justify-self:end;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;font-weight:600;color:var(--ink)}
-  .cmpmeta{margin:12px 0 0;font-size:11px;line-height:1.6;letter-spacing:.04em;color:var(--dim)}
+  .cmpmeta{margin:12px 0 0;padding-inline:12px;text-wrap:pretty;font-size:11px;line-height:1.6;letter-spacing:.04em;color:var(--dim)}
   @media (max-width:819px){.cmpmeta{font-size:10.5px}}
   .nw{white-space:nowrap}
-  .cmpmeta .nwl{display:block}
+  .cmpmeta .nwl{display:block;white-space:normal}
   .cmpstale{margin:8px 0 0;font-size:11px;line-height:1.6;letter-spacing:.04em;color:rgba(201,162,39,.9)}
   @media (max-width:819px){
     .cmprow{grid-template-columns:auto auto 1fr;font-size:12px;column-gap:8px}
@@ -432,10 +436,11 @@
       <div>
         <h1 class="hh"><span class="en"><span>MOHAMED</span><span class="out">FAYEZ</span></span><span class="ar"><span>محمد</span><span class="out">فايز</span></span></h1>
         <p class="tag hh d2"><span class="en">Most people read numbers. I live in them.</span><span class="ar">معظم الناس يقرؤون الأرقام. أما أنا فأعيش فيها.</span></p>
+        <p class="hdesc hh d3"><span class="en">I'm a data analyst who turns raw numbers into reports that explain what happened, why, and what can be done. I build live dashboards, clean difficult data, and work on AI applications in analysis.</span><span class="ar">محلل بيانات يحوّل الأرقام الخام إلى تقارير تشرح ماذا حدث، ولماذا، وما الذي يمكن فعله. أبني لوحات مؤشرات حيّة وأنظّف بيانات صعبة، وأعمل على تطبيقات الذكاء الاصطناعي في التحليل.</span></p>
         <div class="hcta hh d3">
           <a class="btn" href="#projects"><span class="en">See the projects </span><span class="ar">شاهد المشاريع </span><i>→</i></a>
-          <a class="ghost" href="#contact"><span class="en">Contact</span><span class="ar">تواصل</span></a>
-          <a class="ghost cvlink" href="./assets/Mohamed_Fayez_Data_Analyst_Web.pdf" download="Mohamed_Fayez_Data_Analyst_Web.pdf" target="_blank" rel="noopener"><span class="en">CV (PDF) ↓</span><span class="ar">السيرة الذاتية ↓</span></a>
+          <a class="btn btn-alt" href="#contact"><span class="en">Contact</span><span class="ar">تواصل</span></a>
+          <a class="btn btn-alt cvlink" href="./assets/Mohamed_Fayez_Data_Analyst_Web.pdf" download="Mohamed_Fayez_Data_Analyst_Web.pdf" target="_blank" rel="noopener"><span class="en">CV (PDF) ↓</span><span class="ar">السيرة الذاتية ↓</span></a>
         </div>
       </div>
       <figure class="portrait" id="portrait">
@@ -589,7 +594,7 @@ I do not confuse an idea with a product, or what is finished with what is still 
         <div class="rv">
           <h2 class="big"><span class="en">Let's build something meaningful.</span><span class="ar">لنبنِ شيئًا له معنى.</span></h2>
           <p style="color:var(--mut);margin:0 0 26px;max-width:44ch"><span class="en">Write to me. Every message reaches me directly. No accounts, no newsletters, no tracking.</span><span class="ar">راسلني. كل رسالة تصل إليّ مباشرة. بلا حسابات، ولا نشرات بريدية، ولا تتبّع.</span></p>
-          <p class="cmail"><span class="cl"><span class="en">Email me at: </span><span class="ar">راسلني على: </span></span><a class="ma" href="mailto:mohamedfayezai@gmail.com">mohamedfayezai@gmail.com</a><span class="note"><span class="en">I usually reply within hours.</span><span class="ar">عادةً برد خلال ساعات.</span></span></p>
+          <p class="cmail"><span class="cl"><span class="en">Email me at: </span><span class="ar">راسلني على: </span></span><a class="ma" href="mailto:mohamedfayezai@gmail.com">mohamedfayezai@gmail.com</a><span class="note"><span class="en">I usually reply within hours.</span><span class="ar">عادةً ما أردّ خلال ساعات.</span></span></p>
           <a class="btn cvbtn" href="./assets/Mohamed_Fayez_Data_Analyst_Web.pdf" download="Mohamed_Fayez_Data_Analyst_Web.pdf" target="_blank" rel="noopener" style="margin:0 0 22px;align-self:flex-start"><span class="en">Download CV (PDF) </span><span class="ar">تحميل السيرة الذاتية (PDF) </span><i>↓</i></a>
           <div class="clinks">
             <a href="https://www.linkedin.com/in/mohamed-fayez-ab9626204/" target="_blank" rel="noopener">LinkedIn</a>
@@ -619,7 +624,6 @@ I do not confuse an idea with a product, or what is finished with what is still 
 </main>
 
 <footer>
-  <div class="fmail"><span class="flabel"><span class="en">Email me at:</span><span class="ar">راسلني على:</span></span> <a class="ma" href="mailto:mohamedfayezai@gmail.com">mohamedfayezai@gmail.com</a><span class="note"><span class="en">I usually reply within hours.</span><span class="ar">عادةً برد خلال ساعات.</span></span></div>
   <div class="frow"><span>Mohamed Fayez</span><span id="yr"></span><span><button id="langFoot" type="button"><span class="en">العربية</span><span class="ar">English</span></button> <span style="color:var(--dim)">·</span> <a href="#hero"><span class="en">Back to top ↑</span><span class="ar">إلى الأعلى ↑</span></a></span></div>
 </footer>
 

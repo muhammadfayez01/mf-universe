@@ -468,7 +468,7 @@
     var rangeTxt = ar
       ? 'إغلاقات يومية من ' + dateTxt(ST.start) + ' إلى ' + dateTxt(ST.end)
       : 'Daily closes, ' + dateTxt(ST.start) + ' to ' + dateTxt(ST.end);
-    var countTxt = (ar ? n + ' قراءة' : n + ' readings');
+    var countTxt = (ar ? n + '\u00A0قراءة' : n + '\u00A0readings');
     var rateTxt = ar
       ? 'الذهب بالجنيه = سعر الأونصة بالدولار × سعر الدولار'
       : 'gold in pounds = gold in dollars × the dollar rate';

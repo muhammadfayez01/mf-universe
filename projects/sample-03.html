@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2308080A'/%3E%3Ctext x='32' y='44' font-family='Helvetica,Arial,sans-serif' font-size='26' font-weight='700' fill='%23C9A227' text-anchor='middle'%3EMF%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" sizes="180x180" href="https://mofayez.com/apple-touch-icon.png">
+<title>التضخم في مصر: تحليل وتوقّع — محمد فايز</title>
+<meta name="description" content="لوحة تحليل التضخم في مصر من الرقم القياسي الرسمي: المعدل السنوي، أعلى معدل، التراكم منذ 2019، ومساهمة المجموعات، وتوقّع ستة أشهر بخطأ مقيس.">
+<style>:root{--ink:#16232e;--mut:#6b7d8a;--acc:#0f766e;--warn:#b45309;--line:#e6e6e0;--bg:#fbfaf7;--panel:#fff;--track:#eef1f1}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.7;
+ font-family:"Noto Sans Arabic","Noto Sans Arabic UI",-apple-system,"Segoe UI",Tahoma,sans-serif;
+ font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.wrap{max-width:1180px;margin:0 auto;padding:26px 24px 36px}
+.kicker{font-size:12px;letter-spacing:.06em;color:var(--acc);font-weight:600;margin:0 0 4px}
+h1{font-size:25px;line-height:1.4;margin:0;font-weight:700;letter-spacing:-.2px}
+.sub{font-size:13px;color:var(--mut);margin:6px 0 0}
+header{padding-bottom:16px;border-bottom:1px solid var(--line)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:20px 0 16px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:15px 18px 16px}
+.kpi .v{font-size:33px;font-weight:700;color:var(--acc);line-height:1.15;letter-spacing:-.6px}
+.kpi .l{font-size:13px;color:var(--mut);margin-top:3px}
+.kpi .m{font-size:12.5px;color:#3c4c58;margin-top:7px;line-height:1.55}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 20px 18px}
+.phead{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:6px;flex-wrap:wrap}
+.ptitle{font-size:15px;font-weight:700;margin:0}
+.pnote{font-size:12.5px;color:var(--mut);margin:0}
+.chartpanel{margin:0 0 16px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fdfcf9}
+.seg button{appearance:none;border:0;background:transparent;color:var(--mut);font:inherit;font-size:12.5px;
+ padding:5px 12px;cursor:pointer;border-inline-start:1px solid var(--line);line-height:1.6}
+.seg button:first-child{border-inline-start:0}
+.seg button[aria-pressed="true"]{background:var(--acc);color:#fff;font-weight:600}
+.chartwrap{position:relative;margin-top:6px}
+.chartwrap svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.rd{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--line);border-radius:8px;
+ box-shadow:0 1px 3px rgba(22,35,46,.07);padding:7px 10px 8px;min-width:104px;max-width:220px;z-index:3}
+.rd .m{display:block;font-size:12px;color:var(--mut);line-height:1.4}
+.rd .v{display:block;font-size:19px;font-weight:700;color:var(--acc);line-height:1.35}
+.rd .b{display:block;font-size:11.5px;color:var(--mut);line-height:1.45;margin-top:2px}
+.hint{font-size:12px;color:var(--mut);margin:8px 0 0}
+.row2{display:grid;grid-template-columns:1.12fr .88fr;gap:16px;margin-bottom:16px}
+.bars{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.brow{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:6px}
+.bname{font-size:14.5px;font-weight:600}
+.bval{font-size:14.5px;font-weight:700;color:var(--acc)}
+.btrack{grid-column:1/-1;height:7px;background:var(--track);border-radius:4px;margin-top:6px;overflow:hidden}
+.btrack i{display:block;height:7px;background:var(--acc);border-radius:4px;opacity:.9}
+.bsub{grid-column:1/-1;font-size:12px;color:var(--mut);margin-top:4px}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13.5px}
+th,td{padding:8px 0;text-align:right;border-bottom:1px solid var(--line)}
+th{font-size:12px;color:var(--mut);font-weight:600;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+td.n,th.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody td:first-child{color:var(--ink)}
+.qrow{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:6px}
+.qitem{padding:10px 18px;border-inline-start:1px solid var(--line)}
+.qitem:first-child{border-inline-start:0;padding-inline-start:0}
+.qitem .qv{font-size:22px;font-weight:700;color:var(--ink);line-height:1.3}
+.qitem .ql{font-size:12.5px;color:var(--mut);margin-top:2px;line-height:1.55}
+.foot{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--mut);line-height:1.75}
+@media (max-width:820px){
+ .wrap{padding:20px 16px 28px}
+ h1{font-size:21px}
+ .kpis{grid-template-columns:1fr 1fr;gap:12px}
+ .kpi .v{font-size:27px}
+ .row2{grid-template-columns:1fr}
+ .qrow{grid-template-columns:1fr}
+ .qitem{border-inline-start:0;padding:10px 0;border-top:1px solid var(--line)}
+ .qitem:first-child{border-top:0;padding-top:0}
+ .panel{padding:14px 14px 16px}
+}
+
+tfoot td{font-size:13px;color:var(--mut);border-top:1px solid var(--line);border-bottom:0;padding-top:10px}
+tfoot td:first-child{color:var(--mut)}
+
+.back{margin:0 0 14px}
+.back a{font-size:12px;letter-spacing:.06em;color:var(--mut);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px}
+.back a:hover{color:var(--acc);border-bottom-color:var(--acc)}
+</style></head><body><div class="wrap">
+<nav class="back"><a href="/projects/">→ المشاريع</a></nav>
+<header>
+<p class="kicker">مشروع تحليلي · عيّنة 03</p>
+<h1>التضخم في مصر: تحليل وتوقّع</h1>
+<p class="sub">الرقم القياسي لأسعار المستهلكين في الحضر · يناير 2019 – نوفمبر 2026 · 95 شهرًا للرقم القياسي، منها 83 معدلًا سنويًا · الجهاز المركزي للتعبئة العامة والإحصاء</p>
+</header>
+
+<div class="kpis"><div class="kpi"><div class="v"><bdi dir="ltr">14.26%</bdi></div><div class="l">التضخم السنوي الآن</div><div class="m">نوفمبر 2026 مقابل نوفمبر 2025</div></div><div class="kpi"><div class="v"><bdi dir="ltr">37.97%</bdi></div><div class="l">أعلى معدل في الفترة</div><div class="m">سبتمبر 2023، بعد تحرير سعر الصرف</div></div><div class="kpi"><div class="v"><bdi dir="ltr">+205.9%</bdi></div><div class="l">الزيادة منذ يناير 2019</div><div class="m">100 جنيه في يناير 2019 تحتاج 306 جنيهًا اليوم</div></div><div class="kpi"><div class="v"><bdi dir="ltr">14.05%</bdi></div><div class="l">متوسط 2026</div><div class="m">يناير – نوفمبر 2026، أقل من نصف متوسط 2023 (33.78%)</div></div></div>
+
+<section class="panel chartpanel">
+  <div class="phead">
+    <div>
+      <h2 class="ptitle">المعدل السنوي للتضخم</h2>
+      <p class="pnote">يناير 2020 – نوفمبر 2026، والخط المتقطع توقّع النموذج لستة أشهر داخل ظل فاصل الثقة 80%.</p>
+    </div>
+    <div class="seg" role="group" aria-label="نطاق العرض">
+      <button data-range="0" aria-pressed="true">الكل</button>
+      <button data-range="1" aria-pressed="false">آخر 3 سنوات</button>
+      <button data-range="2" aria-pressed="false">آخر سنة</button>
+    </div>
+  </div>
+  <div class="chartwrap" id="cw"><div id="chart"></div><div class="rd" id="rd" hidden></div></div>
+  <p class="hint" id="hint" hidden>اضغط على أي شهر في الشكل أو اسحبه لترى معدله.</p>
+</section>
+
+<div class="row2">
+  <section class="panel">
+    <div class="phead"><h2 class="ptitle">من رفع الأسعار في نوفمبر 2026</h2><p class="pnote">مساهمة كل مجموعة في الـ14.3 نقطة</p></div>
+    <div class="bars"><div class="brow"><span class="bname">الطعام والمشروبات</span><span class="bval"><bdi dir="ltr">4.60</bdi> نقطة</span><span class="btrack"><i style="width:32.3%"></i></span><span class="bsub">ثلث التضخم تقريبًا من أصل 14.3 نقطة</span></div><div class="brow"><span class="bname">المسكن والمياه والكهرباء والوقود</span><span class="bval"><bdi dir="ltr">3.31</bdi> نقطة</span><span class="btrack"><i style="width:23.2%"></i></span><span class="bsub">نحو الربع من أصل 14.3 نقطة</span></div><div class="brow"><span class="bname">النقل والمواصلات</span><span class="bval"><bdi dir="ltr">1.13</bdi> نقطة</span><span class="btrack"><i style="width:7.9%"></i></span><span class="bsub">أقل من العُشر من أصل 14.3 نقطة</span></div><div class="brow"><span class="bname">التعليم</span><span class="bval"><bdi dir="ltr">0.97</bdi> نقطة</span><span class="btrack"><i style="width:6.8%"></i></span><span class="bsub">أقل من العُشر من أصل 14.3 نقطة</span></div></div>
+    <p class="pnote" style="margin:12px 0 0">الأربعة معًا يفسّرون 10.0 من أصل 14.3 نقطة. المساهمة = وزن المجموعة × تغيّر سعرها خلال سنة ÷ الرقم العام قبل سنة.</p>
+  </section>
+  <section class="panel">
+    <div class="phead"><h2 class="ptitle">التوقّع الستة أشهر</h2><p class="pnote">نقاط التوقّع وفاصل الثقة 80%</p></div>
+    <table><thead><tr><th>الشهر</th><th class="n">المعدل</th><th class="n">فاصل 80%</th></tr></thead><tbody><tr><td>ديسمبر 2026</td><td class="n"><bdi dir="ltr">14.49%</bdi></td><td class="n"><bdi dir="ltr">12.36 – 16.66%</bdi></td></tr><tr><td>يناير 2027</td><td class="n"><bdi dir="ltr">14.74%</bdi></td><td class="n"><bdi dir="ltr">11.52 – 18.05%</bdi></td></tr><tr><td>فبراير 2027</td><td class="n"><bdi dir="ltr">15.25%</bdi></td><td class="n"><bdi dir="ltr">11.05 – 19.61%</bdi></td></tr><tr><td>مارس 2027</td><td class="n"><bdi dir="ltr">13.58%</bdi></td><td class="n"><bdi dir="ltr">8.53 – 18.86%</bdi></td></tr><tr><td>أبريل 2027</td><td class="n"><bdi dir="ltr">14.00%</bdi></td><td class="n"><bdi dir="ltr">8.06 – 20.27%</bdi></td></tr><tr><td>مايو 2027</td><td class="n"><bdi dir="ltr">13.43%</bdi></td><td class="n"><bdi dir="ltr">6.65 – 20.63%</bdi></td></tr></tbody><tfoot><tr class="avg"><td>المتوسط</td><td class="n"><bdi dir="ltr">14.25%</bdi></td><td class="n">—</td></tr></tfoot></table>
+    <p class="pnote" style="margin:12px 0 0">الفاصل مبني على تباين النموذج نفسه، لا على ثقة مضافة: يتّسع من ±2 نقطة الآن إلى ما بين 6.65 و20.63% في مايو 2027.</p>
+  </section>
+</div>
+
+<section class="panel">
+  <div class="phead"><h2 class="ptitle">جودة التوقّع، مقيسة لا موعودة</h2><p class="pnote">النموذج SARIMA(1,1,1)(0,1,1)₁₂ على لوغاريتم الرقم القياسي</p></div>
+  <div class="qrow">
+    <div class="qitem"><div class="qv"><bdi dir="ltr">1.03</bdi> نقطة</div><div class="ql">متوسط الخطأ المطلق على 12 شهرًا حُجبت عن النموذج (7.5% نسبيًا)</div></div>
+    <div class="qitem"><div class="qv"><bdi dir="ltr">1.03 – 9.10</bdi> نقطة</div><div class="ql">مدى الخطأ على سبع نقاط انطلاق (2022–2025)، بمتوسط <bdi dir="ltr">4.72</bdi></div></div>
+    <div class="qitem"><div class="qv"><bdi dir="ltr">8</bdi> من 12</div><div class="ql">اتجاه التغيّر الصحيح في الاختبار المحجوب</div></div>
+  </div>
+</section>
+
+<p class="foot">المصدر: الجهاز المركزي للتعبئة العامة والإحصاء، الأرقام القياسية لأسعار المستهلكين (حضر الجمهورية)، يناير 2019 – نوفمبر 2026؛ كل شهر من نشرته الشهرية، والرابط وتاريخ النشر في ملف البيانات. التوقّع: SARIMA(1,1,1)(0,1,1)₁₂ على لوغاريتم الرقم القياسي، والدقة مقيسة على فترة محجوبة. مشروع تحليلي — محمد فايز.</p>
+</div>
+<script type="application/json" id="data">{"points": [{"m": "2020-01", "lab": "يناير 2020", "v": 7.1, "lo": null, "hi": null, "f": 0}, {"m": "2020-02", "lab": "فبراير 2020", "v": 5.28, "lo": null, "hi": null, "f": 0}, {"m": "2020-03", "lab": "مارس 2020", "v": 5.14, "lo": null, "hi": null, "f": 0}, {"m": "2020-04", "lab": "أبريل 2020", "v": 5.91, "lo": null, "hi": null, "f": 0}, {"m": "2020-05", "lab": "مايو 2020", "v": 4.77, "lo": null, "hi": null, "f": 0}, {"m": "2020-06", "lab": "يونيو 2020", "v": 5.69, "lo": null, "hi": null, "f": 0}, {"m": "2020-07", "lab": "يوليو 2020", "v": 4.24, "lo": null, "hi": null, "f": 0}, {"m": "2020-08", "lab": "أغسطس 2020", "v": 3.35, "lo": null, "hi": null, "f": 0}, {"m": "2020-09", "lab": "سبتمبر 2020", "v": 3.64, "lo": null, "hi": null, "f": 0}, {"m": "2020-10", "lab": "أكتوبر 2020", "v": 4.55, "lo": null, "hi": null, "f": 0}, {"m": "2020-11", "lab": "نوفمبر 2020", "v": 5.71, "lo": null, "hi": null, "f": 0}, {"m": "2020-12", "lab": "ديسمبر 2020", "v": 5.43, "lo": null, "hi": null, "f": 0}, {"m": "2021-01", "lab": "يناير 2021", "v": 4.31, "lo": null, "hi": null, "f": 0}, {"m": "2021-02", "lab": "فبراير 2021", "v": 4.47, "lo": null, "hi": null, "f": 0}, {"m": "2021-03", "lab": "مارس 2021", "v": 4.43, "lo": null, "hi": null, "f": 0}, {"m": "2021-04", "lab": "أبريل 2021", "v": 4.09, "lo": null, "hi": null, "f": 0}, {"m": "2021-05", "lab": "مايو 2021", "v": 4.8, "lo": null, "hi": null, "f": 0}, {"m": "2021-06", "lab": "يونيو 2021", "v": 4.9, "lo": null, "hi": null, "f": 0}, {"m": "2021-07", "lab": "يوليو 2021", "v": 5.42, "lo": null, "hi": null, "f": 0}, {"m": "2021-08", "lab": "أغسطس 2021", "v": 5.69, "lo": null, "hi": null, "f": 0}, {"m": "2021-09", "lab": "سبتمبر 2021", "v": 6.6, "lo": null, "hi": null, "f": 0}, {"m": "2021-10", "lab": "أكتوبر 2021", "v": 6.24, "lo": null, "hi": null, "f": 0}, {"m": "2021-11", "lab": "نوفمبر 2021", "v": 5.53, "lo": null, "hi": null, "f": 0}, {"m": "2021-12", "lab": "ديسمبر 2021", "v": 5.92, "lo": null, "hi": null, "f": 0}, {"m": "2022-01", "lab": "يناير 2022", "v": 7.26, "lo": null, "hi": null, "f": 0}, {"m": "2022-02", "lab": "فبراير 2022", "v": 8.82, "lo": null, "hi": null, "f": 0}, {"m": "2022-03", "lab": "مارس 2022", "v": 10.49, "lo": null, "hi": null, "f": 0}, {"m": "2022-04", "lab": "أبريل 2022", "v": 13.11, "lo": null, "hi": null, "f": 0}, {"m": "2022-05", "lab": "مايو 2022", "v": 13.53, "lo": null, "hi": null, "f": 0}, {"m": "2022-06", "lab": "يونيو 2022", "v": 13.16, "lo": null, "hi": null, "f": 0}, {"m": "2022-07", "lab": "يوليو 2022", "v": 13.64, "lo": null, "hi": null, "f": 0}, {"m": "2022-08", "lab": "أغسطس 2022", "v": 14.56, "lo": null, "hi": null, "f": 0}, {"m": "2022-09", "lab": "سبتمبر 2022", "v": 15.02, "lo": null, "hi": null, "f": 0}, {"m": "2022-10", "lab": "أكتوبر 2022", "v": 16.24, "lo": null, "hi": null, "f": 0}, {"m": "2022-11", "lab": "نوفمبر 2022", "v": 18.72, "lo": null, "hi": null, "f": 0}, {"m": "2022-12", "lab": "ديسمبر 2022", "v": 21.27, "lo": null, "hi": null, "f": 0}, {"m": "2023-01", "lab": "يناير 2023", "v": 25.83, "lo": null, "hi": null, "f": 0}, {"m": "2023-02", "lab": "فبراير 2023", "v": 31.93, "lo": null, "hi": null, "f": 0}, {"m": "2023-03", "lab": "مارس 2023", "v": 32.65, "lo": null, "hi": null, "f": 0}, {"m": "2023-04", "lab": "أبريل 2023", "v": 30.6, "lo": null, "hi": null, "f": 0}, {"m": "2023-05", "lab": "مايو 2023", "v": 32.75, "lo": null, "hi": null, "f": 0}, {"m": "2023-06", "lab": "يونيو 2023", "v": 35.71, "lo": null, "hi": null, "f": 0}, {"m": "2023-07", "lab": "يوليو 2023", "v": 36.46, "lo": null, "hi": null, "f": 0}, {"m": "2023-08", "lab": "أغسطس 2023", "v": 37.41, "lo": null, "hi": null, "f": 0}, {"m": "2023-09", "lab": "سبتمبر 2023", "v": 37.97, "lo": null, "hi": null, "f": 0}, {"m": "2023-10", "lab": "أكتوبر 2023", "v": 35.84, "lo": null, "hi": null, "f": 0}, {"m": "2023-11", "lab": "نوفمبر 2023", "v": 34.55, "lo": null, "hi": null, "f": 0}, {"m": "2023-12", "lab": "ديسمبر 2023", "v": 33.7, "lo": null, "hi": null, "f": 0}, {"m": "2024-01", "lab": "يناير 2024", "v": 29.8, "lo": null, "hi": null, "f": 0}, {"m": "2024-02", "lab": "فبراير 2024", "v": 35.71, "lo": null, "hi": null, "f": 0}, {"m": "2024-03", "lab": "مارس 2024", "v": 33.36, "lo": null, "hi": null, "f": 0}, {"m": "2024-04", "lab": "أبريل 2024", "v": 32.54, "lo": null, "hi": null, "f": 0}, {"m": "2024-05", "lab": "مايو 2024", "v": 28.15, "lo": null, "hi": null, "f": 0}, {"m": "2024-06", "lab": "يونيو 2024", "v": 27.51, "lo": null, "hi": null, "f": 0}, {"m": "2024-07", "lab": "يوليو 2024", "v": 25.67, "lo": null, "hi": null, "f": 0}, {"m": "2024-08", "lab": "أغسطس 2024", "v": 26.25, "lo": null, "hi": null, "f": 0}, {"m": "2024-09", "lab": "سبتمبر 2024", "v": 26.4, "lo": null, "hi": null, "f": 0}, {"m": "2024-10", "lab": "أكتوبر 2024", "v": 26.53, "lo": null, "hi": null, "f": 0}, {"m": "2024-11", "lab": "نوفمبر 2024", "v": 25.54, "lo": null, "hi": null, "f": 0}, {"m": "2024-12", "lab": "ديسمبر 2024", "v": 24.06, "lo": null, "hi": null, "f": 0}, {"m": "2025-01", "lab": "يناير 2025", "v": 23.95, "lo": null, "hi": null, "f": 0}, {"m": "2025-02", "lab": "فبراير 2025", "v": 12.84, "lo": null, "hi": null, "f": 0}, {"m": "2025-03", "lab": "مارس 2025", "v": 13.62, "lo": null, "hi": null, "f": 0}, {"m": "2025-04", "lab": "أبريل 2025", "v": 13.93, "lo": null, "hi": null, "f": 0}, {"m": "2025-05", "lab": "مايو 2025", "v": 16.84, "lo": null, "hi": null, "f": 0}, {"m": "2025-06", "lab": "يونيو 2025", "v": 14.89, "lo": null, "hi": null, "f": 0}, {"m": "2025-07", "lab": "يوليو 2025", "v": 13.85, "lo": null, "hi": null, "f": 0}, {"m": "2025-08", "lab": "أغسطس 2025", "v": 11.99, "lo": null, "hi": null, "f": 0}, {"m": "2025-09", "lab": "سبتمبر 2025", "v": 11.69, "lo": null, "hi": null, "f": 0}, {"m": "2025-10", "lab": "أكتوبر 2025", "v": 12.51, "lo": null, "hi": null, "f": 0}, {"m": "2025-11", "lab": "نوفمبر 2025", "v": 12.26, "lo": null, "hi": null, "f": 0}, {"m": "2025-12", "lab": "ديسمبر 2025", "v": 12.27, "lo": null, "hi": null, "f": 0}, {"m": "2026-01", "lab": "يناير 2026", "v": 11.89, "lo": null, "hi": null, "f": 0}, {"m": "2026-02", "lab": "فبراير 2026", "v": 13.44, "lo": null, "hi": null, "f": 0}, {"m": "2026-03", "lab": "مارس 2026", "v": 15.15, "lo": null, "hi": null, "f": 0}, {"m": "2026-04", "lab": "أبريل 2026", "v": 14.87, "lo": null, "hi": null, "f": 0}, {"m": "2026-05", "lab": "مايو 2026", "v": 14.62, "lo": null, "hi": null, "f": 0}, {"m": "2026-06", "lab": "يونيو 2026", "v": 14.31, "lo": null, "hi": null, "f": 0}, {"m": "2026-07", "lab": "يوليو 2026", "v": 14.88, "lo": null, "hi": null, "f": 0}, {"m": "2026-08", "lab": "أغسطس 2026", "v": 14.54, "lo": null, "hi": null, "f": 0}, {"m": "2026-09", "lab": "سبتمبر 2026", "v": 13.95, "lo": null, "hi": null, "f": 0}, {"m": "2026-10", "lab": "أكتوبر 2026", "v": 12.69, "lo": null, "hi": null, "f": 0}, {"m": "2026-11", "lab": "نوفمبر 2026", "v": 14.26, "lo": null, "hi": null, "f": 0}, {"m": "2026-12", "lab": "ديسمبر 2026", "v": 14.49, "lo": 12.36, "hi": 16.66, "f": 1}, {"m": "2027-01", "lab": "يناير 2027", "v": 14.74, "lo": 11.52, "hi": 18.05, "f": 1}, {"m": "2027-02", "lab": "فبراير 2027", "v": 15.25, "lo": 11.05, "hi": 19.61, "f": 1}, {"m": "2027-03", "lab": "مارس 2027", "v": 13.58, "lo": 8.53, "hi": 18.86, "f": 1}, {"m": "2027-04", "lab": "أبريل 2027", "v": 14.0, "lo": 8.06, "hi": 20.27, "f": 1}, {"m": "2027-05", "lab": "مايو 2027", "v": 13.43, "lo": 6.65, "hi": 20.63, "f": 1}], "last": 82, "def": 82, "peak": 44}</script>
+<script>(function(){
+  var D=JSON.parse(document.getElementById('data').textContent);
+  var host=document.getElementById('chart'), wrap=document.getElementById('cw');
+  var rd=document.getElementById('rd'), hint=document.getElementById('hint');
+  var NS='http://www.w3.org/2000/svg';
+  var range=0, sel=D.def, geo=null, svg=null, drag=false;
+
+  function startI(){ var L=D.last; return range===0?0:(range===1?Math.max(0,L-35):Math.max(0,L-11)); }
+  function nVis(){ return D.points.length-startI(); }
+  function fmt(x,d){ return x.toFixed(d===undefined?2:d); }
+
+  function el(t,a){ var e=document.createElementNS(NS,t); for(var k in a) e.setAttribute(k,a[k]); return e; }
+
+  function render(){
+    var W=Math.max(280,Math.round(host.clientWidth||760)), mob=W<560;
+    var H=mob?290:430;
+    var pad=mob?{l:32,r:12,t:22,b:32}:{l:46,r:22,t:24,b:36};
+    var x0=pad.l, x1=W-pad.r, y0=pad.t, y1=H-pad.b, lo=0;
+    var mx=0; for(var q=startI();q<D.points.length;q++){ var pp=D.points[q]; mx=Math.max(mx,pp.v, pp.hi!=null?pp.hi:0); }
+    var hi = mx<=20?20:(mx<=25?25:(mx<=30?30:(mx<=35?35:40)));
+    var ystep = hi<=25?5:10;
+    var s0=startI(), n=nVis();
+    var X=function(i){ return x0+i*(x1-x0)/n; };
+    var Y=function(v){ return y1-(v-lo)*(y1-y0)/(hi-lo); };
+    geo={W:W,H:H,x0:x0,x1:x1,y0:y0,y1:y1,hi:hi,n:n,s0:s0};
+
+    var s=el('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':'المعدل السنوي للتضخم في مصر مع توقّع ستة أشهر'});
+    host.innerHTML=''; host.appendChild(s);
+    var g=el('g',{}); s.appendChild(g);
+    // grid + y labels
+    for(var v=0;v<=hi;v+=ystep){(function(v){
+      g.appendChild(el('line',{x1:x0,y1:Y(v),x2:x1,y2:Y(v),stroke:'#ecece7','stroke-width':1}));
+      var t=el('text',{x:x0-8,y:Y(v)+4,'text-anchor':'end',fill:'#8a99a4','font-size':mob?11:12,'font-family':'inherit'});
+      t.textContent=v+'%'; g.appendChild(t);})(v);}
+    var pts=D.points.slice(s0);
+    // band
+    var band='';
+    var jl=pts.length-6; if(jl<0) jl=0;
+    var up=[],dn=[];
+    var base=pts[jl-1]?pts[jl-1].v:pts[0].v;
+    up.push([X(jl-1>=0?jl-1:0),Y(base)]); dn.push([X(jl-1>=0?jl-1:0),Y(base)]);
+    for(var i=jl;i<pts.length;i++){ if(pts[i].lo!=null){ up.push([X(i),Y(pts[i].hi)]); dn.push([X(i),Y(pts[i].lo)]); } }
+    if(up.length>1){
+      band='M '+up.concat(dn.reverse()).map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1);}).join(' L ')+' Z';
+      g.appendChild(el('path',{d:band,fill:'#c98a3f','fill-opacity':'.15'}));
+    }
+    // actual line
+    var act=[]; for(var i=0;i<pts.length;i++){ if(!pts[i].f) act.push([X(i),Y(pts[i].v)]); }
+    if(act.length) g.appendChild(el('path',{d:'M '+act.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1);}).join(' L '),
+      fill:'none',stroke:'#0f766e','stroke-width':mob?2.2:2.6,'stroke-linejoin':'round','stroke-linecap':'round'}));
+    // forecast line
+    var fc=[]; var li=jl-1; if(li>=0) fc.push([X(li),Y(pts[li].v)]);
+    for(var i=jl;i<pts.length;i++){ if(pts[i].f) fc.push([X(i),Y(pts[i].v)]); }
+    if(fc.length>1) g.appendChild(el('path',{d:'M '+fc.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1);}).join(' L '),
+      fill:'none',stroke:'#b45309','stroke-width':mob?2:2.2,'stroke-dasharray':'6 5'}));
+    // peak
+    s.__ann=null;
+    if(D.peak>=s0){
+      var pi=D.peak-s0;
+      g.appendChild(el('circle',{cx:X(pi),cy:Y(pts[pi].v),r:3.6,fill:'#0f766e',stroke:'#fff','stroke-width':2}));
+      var tx=Math.min(Math.max(X(pi),x0+70),x1-70);
+      var an=el('text',{x:tx,y:Y(pts[pi].v)-14,'text-anchor':'middle',fill:'#4a5b68','font-size':mob?11:12.5,'font-weight':600,'font-family':'inherit'});
+      an.textContent='أعلى معدل '+fmt(pts[pi].v,2)+'% — '+pts[pi].lab; g.appendChild(an); s.__ann=an;
+    }
+    // x labels: no duplicates, minimum gap
+    var boxes=[];
+    function put(i,force){
+      var xx=X(i);
+      var t=el('text',{'class':'xl',x:xx,y:H-pad.b+18,'text-anchor':'middle',fill:'#8a99a4','font-size':mob?10.5:12,'font-family':'inherit'});
+      t.textContent=(range===0)?pts[i].m.slice(0,4):pts[i].lab;
+      g.appendChild(t);
+      var w=42; try{ w=t.getComputedTextLength(); }catch(e){}
+      var xa=Math.min(Math.max(xx,2+w/2),Math.max(2+w/2,W-2-w/2));
+      t.setAttribute('x',xa);
+      var l=xa-w/2, r=xa+w/2+4;
+      var txt=t.textContent;
+      for(var k=0;k<boxes.length;k++){ if(boxes[k][2]===txt||!(r<boxes[k][0]-13||l>boxes[k][1]+13)){ t.parentNode.removeChild(t); return false; } }
+      boxes.push([l,r,txt]); return true;
+    }
+    put(0,true); put(pts.length-1,true);
+    for(var i=1;i<pts.length-1;i++){
+      var isJan=pts[i].m.slice(5)==='01';
+      var show=(range===2)?(i%3===0):isJan;
+      if(!show) continue;
+      put(i,false);
+    }
+    // cursor layer
+    var cur=el('g',{id:'cursor','pointer-events':'none'});
+    var bl=el('line',{stroke:'#c98a3f','stroke-width':7,'stroke-opacity':'.35','stroke-linecap':'round',opacity:0});
+    var hl=el('line',{stroke:'#9aa9b2','stroke-width':1,'stroke-dasharray':'3 3'});
+    var dt=el('circle',{r:4.6,fill:'#0f766e',stroke:'#fff','stroke-width':2});
+    cur.appendChild(bl); cur.appendChild(hl); cur.appendChild(dt); g.appendChild(cur);
+    s.__cur={bl:bl,hl:hl,dt:dt};
+
+    svg=s;
+    paint();
+  }
+
+  function paint(){
+    if(!geo||!svg) return;
+    var i=sel-geo.s0; if(i<0||i>=geo.n) { rd.hidden=true; if(svg&&svg.__ann) svg.__ann.setAttribute('opacity','1'); return; }
+    var p=D.points[sel];
+    var X=function(k){ return geo.x0+k*(geo.x1-geo.x0)/geo.n; };
+    var Y=function(v){ return geo.y1-(v-0)*(geo.y1-geo.y0)/geo.hi; };
+    var cx=X(i), cy=Y(p.v), c=svg.__cur;
+    c.hl.setAttribute('x1',cx); c.hl.setAttribute('y1',geo.y0); c.hl.setAttribute('x2',cx); c.hl.setAttribute('y2',geo.y1);
+    c.dt.setAttribute('cx',cx); c.dt.setAttribute('cy',cy);
+    if(p.f&&p.lo!=null){ c.bl.setAttribute('x1',cx); c.bl.setAttribute('y1',Y(p.lo)); c.bl.setAttribute('x2',cx); c.bl.setAttribute('y2',Y(p.hi)); c.bl.setAttribute('opacity',1); }
+    else c.bl.setAttribute('opacity',0);
+    var h='<span class="m">'+p.lab+'</span><span class="v"><bdi dir="ltr">'+fmt(p.v)+'%</bdi></span>';
+    if(p.f&&p.lo!=null) h+='<span class="b">فاصل 80%: <bdi dir="ltr">'+fmt(p.lo)+' – '+fmt(p.hi)+'%</bdi></span>';
+    rd.innerHTML=h; rd.hidden=false; hint.hidden=false;
+    place(cx,cy);
+  }
+
+  function place(cx,cy){
+    var r=svg.getBoundingClientRect(), wr=wrap.getBoundingClientRect();
+    var sc=r.width/geo.W;
+    var px=cx*sc, py=cy*sc, bw=rd.offsetWidth, bh=rd.offsetHeight;
+    var A=null, an=svg.__ann;
+    if(an){ var ar=an.getBoundingClientRect();
+      A={l:ar.left-wr.left-4,r:ar.right-wr.left+4,t:ar.top-wr.top-4,b:ar.bottom-wr.top+4}; }
+    var cl=function(v,lo,hi){ return Math.min(Math.max(v,lo),hi); };
+    var cands=[[px+14,py-bh-12],[px-14-bw,py-bh-12],[px+14,py+12],[px-14-bw,py+12]];
+    var best=null, clean=false;
+    for(var k=0;k<cands.length;k++){
+      var x=cl(cands[k][0],4,wr.width-bw-4), y=cl(cands[k][1],2,wr.height-bh-2);
+      var hits=A&&!(x+bw<A.l||x>A.r||y+bh<A.t||y>A.b);
+      if(!hits){ best=[x,y]; clean=true; break; }
+      if(!best) best=[x,y];
+    }
+    if(an) an.setAttribute('opacity', clean?'1':'0');
+    rd.style.left=best[0]+'px'; rd.style.top=best[1]+'px';
+  }
+
+  function idxAt(clientX){
+    var r=svg.getBoundingClientRect();
+    var vx=(clientX-r.left)*geo.W/r.width;
+    var i=Math.round((vx-geo.x0)*geo.n/(geo.x1-geo.x0));
+    i=Math.max(0,Math.min(geo.n-1,i));
+    return geo.s0+i;
+  }
+  function pick(clientX){ var s=idxAt(clientX); if(s!==sel){ sel=s; paint(); } }
+
+  host.addEventListener('pointermove',function(e){ if(e.pointerType==='mouse'||drag){ pick(e.clientX); } });
+  host.addEventListener('pointerdown',function(e){ drag=true; try{host.setPointerCapture(e.pointerId);}catch(_){} pick(e.clientX); });
+  host.addEventListener('pointerup',function(){ drag=false; });
+  host.addEventListener('pointercancel',function(){ drag=false; });
+  window.addEventListener('resize',function(){ clearTimeout(window.__rt); window.__rt=setTimeout(function(){ render(); },120); });
+
+  document.querySelectorAll('.seg button').forEach(function(b){
+    b.addEventListener('click',function(){
+      range=+b.dataset.range;
+      document.querySelectorAll('.seg button').forEach(function(x){ x.setAttribute('aria-pressed', x===b?'true':'false'); });
+      var s0=startI();
+      if(sel<s0||sel>D.points.length-1) sel=D.last;
+      render();
+    });
+  });
+
+  render();
+})();
+</script>
+</body></html>

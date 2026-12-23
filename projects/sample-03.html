@@ -11,9 +11,13 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.7;
  font-family:"Noto Sans Arabic","Noto Sans Arabic UI",-apple-system,"Segoe UI",Tahoma,sans-serif;
  font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+html[lang="en"] body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.65}
+html[lang="ar"] .en{display:none}
+html[lang="en"] .ar{display:none}
 .wrap{max-width:1180px;margin:0 auto;padding:26px 24px 36px}
 .kicker{font-size:12px;letter-spacing:.06em;color:var(--acc);font-weight:600;margin:0 0 4px}
 h1{font-size:25px;line-height:1.4;margin:0;font-weight:700;letter-spacing:-.2px}
+html[lang="en"] h1{letter-spacing:-.3px}
 .sub{font-size:13px;color:var(--mut);margin:6px 0 0}
 header{padding-bottom:16px;border-bottom:1px solid var(--line)}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:20px 0 16px}
@@ -48,7 +52,7 @@ header{padding-bottom:16px;border-bottom:1px solid var(--line)}
 .btrack i{display:block;height:7px;background:var(--acc);border-radius:4px;opacity:.9}
 .bsub{grid-column:1/-1;font-size:12px;color:var(--mut);margin-top:4px}
 table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13.5px}
-th,td{padding:8px 0;text-align:right;border-bottom:1px solid var(--line)}
+th,td{padding:8px 0;text-align:start;border-bottom:1px solid var(--line)}
 th{font-size:12px;color:var(--mut);font-weight:600;border-bottom:1px solid var(--line)}
 tr:last-child td{border-bottom:0}
 td.n,th.n{font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -59,6 +63,14 @@ tbody td:first-child{color:var(--ink)}
 .qitem .qv{font-size:22px;font-weight:700;color:var(--ink);line-height:1.3}
 .qitem .ql{font-size:12.5px;color:var(--mut);margin-top:2px;line-height:1.55}
 .foot{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--mut);line-height:1.75}
+.back{margin:0 0 14px}
+.back .langsw{float:inline-end}
+.back a{font-size:12px;letter-spacing:.06em;color:var(--mut);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px}
+.back a:hover{color:var(--acc);border-bottom-color:var(--acc)}
+.langsw{appearance:none;background:none;border:0;border-bottom:1px solid var(--line);padding:0 0 1px;margin:0;
+ font:inherit;font-size:12px;letter-spacing:.06em;color:var(--mut);cursor:pointer}
+.langsw:hover,.langsw:focus-visible{color:var(--acc);border-bottom-color:var(--acc);outline:none}
+.frow2{margin-top:12px;display:flex;justify-content:flex-end}
 @media (max-width:820px){
  .wrap{padding:20px 16px 28px}
  h1{font-size:21px}
@@ -73,59 +85,56 @@ tbody td:first-child{color:var(--ink)}
 
 tfoot td{font-size:13px;color:var(--mut);border-top:1px solid var(--line);border-bottom:0;padding-top:10px}
 tfoot td:first-child{color:var(--mut)}
-
-.back{margin:0 0 14px}
-.back a{font-size:12px;letter-spacing:.06em;color:var(--mut);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px}
-.back a:hover{color:var(--acc);border-bottom-color:var(--acc)}
 </style></head><body><div class="wrap">
-<nav class="back"><a href="/projects/">→ المشاريع</a></nav>
+<nav class="back"><a href="/projects/"><span class="ar">→ المشاريع</span><span class="en">← Projects</span></a><button class="langsw" id="langTop" type="button" aria-pressed="false" aria-label="Switch to English"><span class="ar">English</span><span class="en">العربية</span></button></nav>
 <header>
-<p class="kicker">مشروع تحليلي · عيّنة 03</p>
-<h1>التضخم في مصر: تحليل وتوقّع</h1>
-<p class="sub">الرقم القياسي لأسعار المستهلكين في الحضر · يناير 2019 – نوفمبر 2026 · 95 شهرًا للرقم القياسي، منها 83 معدلًا سنويًا · الجهاز المركزي للتعبئة العامة والإحصاء</p>
+<p class="kicker"><span class="ar">مشروع تحليلي · عيّنة 03</span><span class="en">Analysis project · Sample 03</span></p>
+<h1><span class="ar">التضخم في مصر: تحليل وتوقّع</span><span class="en">Inflation in Egypt: analysis and forecast</span></h1>
+<p class="sub"><span class="ar">الرقم القياسي لأسعار المستهلكين في الحضر · يناير 2019 – نوفمبر 2026 · 95 شهرًا للرقم القياسي، منها 83 معدلًا سنويًا · الجهاز المركزي للتعبئة العامة والإحصاء</span><span class="en">Urban consumer price index · January 2019 – November 2026 · 95 months of the index, 83 of them annual rates · CAPMAS</span></p>
 </header>
 
-<div class="kpis"><div class="kpi"><div class="v"><bdi dir="ltr">14.26%</bdi></div><div class="l">التضخم السنوي الآن</div><div class="m">نوفمبر 2026 مقابل نوفمبر 2025</div></div><div class="kpi"><div class="v"><bdi dir="ltr">37.97%</bdi></div><div class="l">أعلى معدل في الفترة</div><div class="m">سبتمبر 2023، بعد تحرير سعر الصرف</div></div><div class="kpi"><div class="v"><bdi dir="ltr">+205.9%</bdi></div><div class="l">الزيادة منذ يناير 2019</div><div class="m">100 جنيه في يناير 2019 تحتاج 306 جنيهًا اليوم</div></div><div class="kpi"><div class="v"><bdi dir="ltr">14.05%</bdi></div><div class="l">متوسط 2026</div><div class="m">يناير – نوفمبر 2026، أقل من نصف متوسط 2023 (33.78%)</div></div></div>
+<div class="kpis"><div class="kpi"><div class="v"><bdi dir="ltr">14.26%</bdi></div><div class="l"><span class="ar">التضخم السنوي الآن</span><span class="en">Annual inflation now</span></div><div class="m"><span class="ar">نوفمبر 2026 مقابل نوفمبر 2025</span><span class="en">November 2026 vs November 2025</span></div></div><div class="kpi"><div class="v"><bdi dir="ltr">37.97%</bdi></div><div class="l"><span class="ar">أعلى معدل في الفترة</span><span class="en">Highest rate in the period</span></div><div class="m"><span class="ar">سبتمبر 2023، بعد تحرير سعر الصرف</span><span class="en">September 2023, after the exchange-rate float</span></div></div><div class="kpi"><div class="v"><bdi dir="ltr">+205.9%</bdi></div><div class="l"><span class="ar">الزيادة منذ يناير 2019</span><span class="en">Increase since January 2019</span></div><div class="m"><span class="ar">100 جنيه في يناير 2019 تحتاج 306 جنيهًا اليوم</span><span class="en">EGP 100 in January 2019 needs EGP 306 today</span></div></div><div class="kpi"><div class="v"><bdi dir="ltr">14.05%</bdi></div><div class="l"><span class="ar">متوسط 2026</span><span class="en">2026 average</span></div><div class="m"><span class="ar">يناير – نوفمبر 2026، أقل من نصف متوسط 2023 (33.78%)</span><span class="en">January – November 2026, less than half the 2023 average (33.78%)</span></div></div></div>
 
 <section class="panel chartpanel">
   <div class="phead">
     <div>
-      <h2 class="ptitle">المعدل السنوي للتضخم</h2>
-      <p class="pnote">يناير 2020 – نوفمبر 2026، والخط المتقطع توقّع النموذج لستة أشهر داخل ظل فاصل الثقة 80%.</p>
+      <h2 class="ptitle"><span class="ar">المعدل السنوي للتضخم</span><span class="en">Annual inflation rate</span></h2>
+      <p class="pnote"><span class="ar">يناير 2020 – نوفمبر 2026، والخط المتقطع توقّع النموذج لستة أشهر داخل ظل فاصل الثقة 80%.</span><span class="en">January 2020 – November 2026; the dashed line is the model's six-month forecast inside the 80% confidence band.</span></p>
     </div>
     <div class="seg" role="group" aria-label="نطاق العرض">
-      <button data-range="0" aria-pressed="true">الكل</button>
-      <button data-range="1" aria-pressed="false">آخر 3 سنوات</button>
-      <button data-range="2" aria-pressed="false">آخر سنة</button>
+      <button data-range="0" aria-pressed="true"><span class="ar">الكل</span><span class="en">All</span></button>
+      <button data-range="1" aria-pressed="false"><span class="ar">آخر 3 سنوات</span><span class="en">Last 3 years</span></button>
+      <button data-range="2" aria-pressed="false"><span class="ar">آخر سنة</span><span class="en">Last year</span></button>
     </div>
   </div>
   <div class="chartwrap" id="cw"><div id="chart"></div><div class="rd" id="rd" hidden></div></div>
-  <p class="hint" id="hint" hidden>اضغط على أي شهر في الشكل أو اسحبه لترى معدله.</p>
+  <p class="hint" id="hint" hidden><span class="ar">اضغط على أي شهر في الشكل أو اسحبه لترى معدله.</span><span class="en">Click or drag any month on the chart to see its rate.</span></p>
 </section>
 
 <div class="row2">
   <section class="panel">
-    <div class="phead"><h2 class="ptitle">من رفع الأسعار في نوفمبر 2026</h2><p class="pnote">مساهمة كل مجموعة في الـ14.3 نقطة</p></div>
-    <div class="bars"><div class="brow"><span class="bname">الطعام والمشروبات</span><span class="bval"><bdi dir="ltr">4.60</bdi> نقطة</span><span class="btrack"><i style="width:32.3%"></i></span><span class="bsub">ثلث التضخم تقريبًا من أصل 14.3 نقطة</span></div><div class="brow"><span class="bname">المسكن والمياه والكهرباء والوقود</span><span class="bval"><bdi dir="ltr">3.31</bdi> نقطة</span><span class="btrack"><i style="width:23.2%"></i></span><span class="bsub">نحو الربع من أصل 14.3 نقطة</span></div><div class="brow"><span class="bname">النقل والمواصلات</span><span class="bval"><bdi dir="ltr">1.13</bdi> نقطة</span><span class="btrack"><i style="width:7.9%"></i></span><span class="bsub">أقل من العُشر من أصل 14.3 نقطة</span></div><div class="brow"><span class="bname">التعليم</span><span class="bval"><bdi dir="ltr">0.97</bdi> نقطة</span><span class="btrack"><i style="width:6.8%"></i></span><span class="bsub">أقل من العُشر من أصل 14.3 نقطة</span></div></div>
-    <p class="pnote" style="margin:12px 0 0">الأربعة معًا يفسّرون 10.0 من أصل 14.3 نقطة. المساهمة = وزن المجموعة × تغيّر سعرها خلال سنة ÷ الرقم العام قبل سنة.</p>
+    <div class="phead"><h2 class="ptitle"><span class="ar">من رفع الأسعار في نوفمبر 2026</span><span class="en">What drove prices up in November 2026</span></h2><p class="pnote"><span class="ar">مساهمة كل مجموعة في الـ14.3 نقطة</span><span class="en">Each group's contribution to the 14.3 points</span></p></div>
+    <div class="bars"><div class="brow"><span class="bname"><span class="ar">الطعام والمشروبات</span><span class="en">Food and beverages</span></span><span class="bval"><bdi dir="ltr">4.60</bdi> <span class="ar">نقطة</span><span class="en">pts</span></span><span class="btrack"><i style="width:32.3%"></i></span><span class="bsub"><span class="ar">ثلث التضخم تقريبًا من أصل 14.3 نقطة</span><span class="en">About a third of the 14.3 points</span></span></div><div class="brow"><span class="bname"><span class="ar">المسكن والمياه والكهرباء والوقود</span><span class="en">Housing, water, electricity and fuel</span></span><span class="bval"><bdi dir="ltr">3.31</bdi> <span class="ar">نقطة</span><span class="en">pts</span></span><span class="btrack"><i style="width:23.2%"></i></span><span class="bsub"><span class="ar">نحو الربع من أصل 14.3 نقطة</span><span class="en">About a quarter of the 14.3 points</span></span></div><div class="brow"><span class="bname"><span class="ar">النقل والمواصلات</span><span class="en">Transport</span></span><span class="bval"><bdi dir="ltr">1.13</bdi> <span class="ar">نقطة</span><span class="en">pts</span></span><span class="btrack"><i style="width:7.9%"></i></span><span class="bsub"><span class="ar">أقل من العُشر من أصل 14.3 نقطة</span><span class="en">Under a tenth of the 14.3 points</span></span></div><div class="brow"><span class="bname"><span class="ar">التعليم</span><span class="en">Education</span></span><span class="bval"><bdi dir="ltr">0.97</bdi> <span class="ar">نقطة</span><span class="en">pts</span></span><span class="btrack"><i style="width:6.8%"></i></span><span class="bsub"><span class="ar">أقل من العُشر من أصل 14.3 نقطة</span><span class="en">Under a tenth of the 14.3 points</span></span></div></div>
+    <p class="pnote" style="margin:12px 0 0"><span class="ar">الأربعة معًا يفسّرون 10.0 من أصل 14.3 نقطة. المساهمة = وزن المجموعة × تغيّر سعرها خلال سنة ÷ الرقم العام قبل سنة.</span><span class="en">Together the four explain 10.0 of the 14.3 points. Contribution = group weight × its year-on-year price change ÷ the general index a year earlier.</span></p>
   </section>
   <section class="panel">
-    <div class="phead"><h2 class="ptitle">التوقّع الستة أشهر</h2><p class="pnote">نقاط التوقّع وفاصل الثقة 80%</p></div>
-    <table><thead><tr><th>الشهر</th><th class="n">المعدل</th><th class="n">فاصل 80%</th></tr></thead><tbody><tr><td>ديسمبر 2026</td><td class="n"><bdi dir="ltr">14.49%</bdi></td><td class="n"><bdi dir="ltr">12.36 – 16.66%</bdi></td></tr><tr><td>يناير 2027</td><td class="n"><bdi dir="ltr">14.74%</bdi></td><td class="n"><bdi dir="ltr">11.52 – 18.05%</bdi></td></tr><tr><td>فبراير 2027</td><td class="n"><bdi dir="ltr">15.25%</bdi></td><td class="n"><bdi dir="ltr">11.05 – 19.61%</bdi></td></tr><tr><td>مارس 2027</td><td class="n"><bdi dir="ltr">13.58%</bdi></td><td class="n"><bdi dir="ltr">8.53 – 18.86%</bdi></td></tr><tr><td>أبريل 2027</td><td class="n"><bdi dir="ltr">14.00%</bdi></td><td class="n"><bdi dir="ltr">8.06 – 20.27%</bdi></td></tr><tr><td>مايو 2027</td><td class="n"><bdi dir="ltr">13.43%</bdi></td><td class="n"><bdi dir="ltr">6.65 – 20.63%</bdi></td></tr></tbody><tfoot><tr class="avg"><td>المتوسط</td><td class="n"><bdi dir="ltr">14.25%</bdi></td><td class="n">—</td></tr></tfoot></table>
-    <p class="pnote" style="margin:12px 0 0">الفاصل مبني على تباين النموذج نفسه، لا على ثقة مضافة: يتّسع من ±2 نقطة الآن إلى ما بين 6.65 و20.63% في مايو 2027.</p>
+    <div class="phead"><h2 class="ptitle"><span class="ar">التوقّع الستة أشهر</span><span class="en">Six-month forecast</span></h2><p class="pnote"><span class="ar">نقاط التوقّع وفاصل الثقة 80%</span><span class="en">Forecast points and the 80% confidence interval</span></p></div>
+    <table><thead><tr><th><span class="ar">الشهر</span><span class="en">Month</span></th><th class="n"><span class="ar">المعدل</span><span class="en">Rate</span></th><th class="n"><span class="ar">فاصل 80%</span><span class="en">80% interval</span></th></tr></thead><tbody><tr><td><span class="ar">ديسمبر 2026</span><span class="en">December 2026</span></td><td class="n"><bdi dir="ltr">14.49%</bdi></td><td class="n"><bdi dir="ltr">12.36 – 16.66%</bdi></td></tr><tr><td><span class="ar">يناير 2027</span><span class="en">January 2027</span></td><td class="n"><bdi dir="ltr">14.74%</bdi></td><td class="n"><bdi dir="ltr">11.52 – 18.05%</bdi></td></tr><tr><td><span class="ar">فبراير 2027</span><span class="en">February 2027</span></td><td class="n"><bdi dir="ltr">15.25%</bdi></td><td class="n"><bdi dir="ltr">11.05 – 19.61%</bdi></td></tr><tr><td><span class="ar">مارس 2027</span><span class="en">March 2027</span></td><td class="n"><bdi dir="ltr">13.58%</bdi></td><td class="n"><bdi dir="ltr">8.53 – 18.86%</bdi></td></tr><tr><td><span class="ar">أبريل 2027</span><span class="en">April 2027</span></td><td class="n"><bdi dir="ltr">14.00%</bdi></td><td class="n"><bdi dir="ltr">8.06 – 20.27%</bdi></td></tr><tr><td><span class="ar">مايو 2027</span><span class="en">May 2027</span></td><td class="n"><bdi dir="ltr">13.43%</bdi></td><td class="n"><bdi dir="ltr">6.65 – 20.63%</bdi></td></tr></tbody><tfoot><tr class="avg"><td><span class="ar">المتوسط</span><span class="en">Average</span></td><td class="n"><bdi dir="ltr">14.25%</bdi></td><td class="n">—</td></tr></tfoot></table>
+    <p class="pnote" style="margin:12px 0 0"><span class="ar">الفاصل مبني على تباين النموذج نفسه، لا على ثقة مضافة: يتّسع من ±2 نقطة الآن إلى ما بين 6.65 و20.63% في مايو 2027.</span><span class="en">The interval comes from the model's own variance, not added confidence: it widens from ±2 points now to between 6.65 and 20.63% in May 2027.</span></p>
   </section>
 </div>
 
 <section class="panel">
-  <div class="phead"><h2 class="ptitle">جودة التوقّع، مقيسة لا موعودة</h2><p class="pnote">النموذج SARIMA(1,1,1)(0,1,1)₁₂ على لوغاريتم الرقم القياسي</p></div>
+  <div class="phead"><h2 class="ptitle"><span class="ar">جودة التوقّع، مقيسة لا موعودة</span><span class="en">Forecast quality, measured not promised</span></h2><p class="pnote"><span class="ar">النموذج SARIMA(1,1,1)(0,1,1)₁₂ على لوغاريتم الرقم القياسي</span><span class="en">SARIMA(1,1,1)(0,1,1)₁₂ on the log of the index</span></p></div>
   <div class="qrow">
-    <div class="qitem"><div class="qv"><bdi dir="ltr">1.03</bdi> نقطة</div><div class="ql">متوسط الخطأ المطلق على 12 شهرًا حُجبت عن النموذج (7.5% نسبيًا)</div></div>
-    <div class="qitem"><div class="qv"><bdi dir="ltr">1.03 – 9.10</bdi> نقطة</div><div class="ql">مدى الخطأ على سبع نقاط انطلاق (2022–2025)، بمتوسط <bdi dir="ltr">4.72</bdi></div></div>
-    <div class="qitem"><div class="qv"><bdi dir="ltr">8</bdi> من 12</div><div class="ql">اتجاه التغيّر الصحيح في الاختبار المحجوب</div></div>
+    <div class="qitem"><div class="qv"><bdi dir="ltr">1.03</bdi> <span class="ar">نقطة</span><span class="en">pts</span></div><div class="ql"><span class="ar">متوسط الخطأ المطلق على 12 شهرًا حُجبت عن النموذج (7.5% نسبيًا)</span><span class="en">Mean absolute error over 12 months held back from the model (7.5% relative)</span></div></div>
+    <div class="qitem"><div class="qv"><bdi dir="ltr">1.03 – 9.10</bdi> <span class="ar">نقطة</span><span class="en">pts</span></div><div class="ql"><span class="ar">مدى الخطأ على سبع نقاط انطلاق (2022–2025)، بمتوسط <bdi dir="ltr">4.72</bdi></span><span class="en">Error range across seven starting points (2022–2025), average <bdi dir="ltr">4.72</bdi></span></div></div>
+    <div class="qitem"><div class="qv"><bdi dir="ltr">8</bdi> <span class="ar">من 12</span><span class="en">of 12</span></div><div class="ql"><span class="ar">اتجاه التغيّر الصحيح في الاختبار المحجوب</span><span class="en">Correct direction of change in the holdout test</span></div></div>
   </div>
 </section>
 
-<p class="foot">المصدر: الجهاز المركزي للتعبئة العامة والإحصاء، الأرقام القياسية لأسعار المستهلكين (حضر الجمهورية)، يناير 2019 – نوفمبر 2026؛ كل شهر من نشرته الشهرية، والرابط وتاريخ النشر في ملف البيانات. التوقّع: SARIMA(1,1,1)(0,1,1)₁₂ على لوغاريتم الرقم القياسي، والدقة مقيسة على فترة محجوبة. مشروع تحليلي — محمد فايز.</p>
+<p class="foot"><span class="ar">المصدر: الجهاز المركزي للتعبئة العامة والإحصاء، الأرقام القياسية لأسعار المستهلكين (حضر الجمهورية)، يناير 2019 – نوفمبر 2026؛ كل شهر من نشرته الشهرية، والرابط وتاريخ النشر في ملف البيانات. التوقّع: SARIMA(1,1,1)(0,1,1)₁₂ على لوغاريتم الرقم القياسي، والدقة مقيسة على فترة محجوبة. مشروع تحليلي — محمد فايز.</span><span class="en">Source: CAPMAS, Consumer Price Indices (urban Egypt), January 2019 – November 2026; each month from its monthly release, with the link and publication date in the data file. Forecast: SARIMA(1,1,1)(0,1,1)₁₂ on the log of the index; accuracy measured on a held-out period. Analysis project — Mohamed Fayez.</span></p>
+<div class="frow2"><button class="langsw" id="langFoot" type="button" aria-pressed="false" aria-label="Switch to English"><span class="ar">English</span><span class="en">العربية</span></button></div>
 </div>
 <script type="application/json" id="data">{"points": [{"m": "2020-01", "lab": "يناير 2020", "v": 7.1, "lo": null, "hi": null, "f": 0}, {"m": "2020-02", "lab": "فبراير 2020", "v": 5.28, "lo": null, "hi": null, "f": 0}, {"m": "2020-03", "lab": "مارس 2020", "v": 5.14, "lo": null, "hi": null, "f": 0}, {"m": "2020-04", "lab": "أبريل 2020", "v": 5.91, "lo": null, "hi": null, "f": 0}, {"m": "2020-05", "lab": "مايو 2020", "v": 4.77, "lo": null, "hi": null, "f": 0}, {"m": "2020-06", "lab": "يونيو 2020", "v": 5.69, "lo": null, "hi": null, "f": 0}, {"m": "2020-07", "lab": "يوليو 2020", "v": 4.24, "lo": null, "hi": null, "f": 0}, {"m": "2020-08", "lab": "أغسطس 2020", "v": 3.35, "lo": null, "hi": null, "f": 0}, {"m": "2020-09", "lab": "سبتمبر 2020", "v": 3.64, "lo": null, "hi": null, "f": 0}, {"m": "2020-10", "lab": "أكتوبر 2020", "v": 4.55, "lo": null, "hi": null, "f": 0}, {"m": "2020-11", "lab": "نوفمبر 2020", "v": 5.71, "lo": null, "hi": null, "f": 0}, {"m": "2020-12", "lab": "ديسمبر 2020", "v": 5.43, "lo": null, "hi": null, "f": 0}, {"m": "2021-01", "lab": "يناير 2021", "v": 4.31, "lo": null, "hi": null, "f": 0}, {"m": "2021-02", "lab": "فبراير 2021", "v": 4.47, "lo": null, "hi": null, "f": 0}, {"m": "2021-03", "lab": "مارس 2021", "v": 4.43, "lo": null, "hi": null, "f": 0}, {"m": "2021-04", "lab": "أبريل 2021", "v": 4.09, "lo": null, "hi": null, "f": 0}, {"m": "2021-05", "lab": "مايو 2021", "v": 4.8, "lo": null, "hi": null, "f": 0}, {"m": "2021-06", "lab": "يونيو 2021", "v": 4.9, "lo": null, "hi": null, "f": 0}, {"m": "2021-07", "lab": "يوليو 2021", "v": 5.42, "lo": null, "hi": null, "f": 0}, {"m": "2021-08", "lab": "أغسطس 2021", "v": 5.69, "lo": null, "hi": null, "f": 0}, {"m": "2021-09", "lab": "سبتمبر 2021", "v": 6.6, "lo": null, "hi": null, "f": 0}, {"m": "2021-10", "lab": "أكتوبر 2021", "v": 6.24, "lo": null, "hi": null, "f": 0}, {"m": "2021-11", "lab": "نوفمبر 2021", "v": 5.53, "lo": null, "hi": null, "f": 0}, {"m": "2021-12", "lab": "ديسمبر 2021", "v": 5.92, "lo": null, "hi": null, "f": 0}, {"m": "2022-01", "lab": "يناير 2022", "v": 7.26, "lo": null, "hi": null, "f": 0}, {"m": "2022-02", "lab": "فبراير 2022", "v": 8.82, "lo": null, "hi": null, "f": 0}, {"m": "2022-03", "lab": "مارس 2022", "v": 10.49, "lo": null, "hi": null, "f": 0}, {"m": "2022-04", "lab": "أبريل 2022", "v": 13.11, "lo": null, "hi": null, "f": 0}, {"m": "2022-05", "lab": "مايو 2022", "v": 13.53, "lo": null, "hi": null, "f": 0}, {"m": "2022-06", "lab": "يونيو 2022", "v": 13.16, "lo": null, "hi": null, "f": 0}, {"m": "2022-07", "lab": "يوليو 2022", "v": 13.64, "lo": null, "hi": null, "f": 0}, {"m": "2022-08", "lab": "أغسطس 2022", "v": 14.56, "lo": null, "hi": null, "f": 0}, {"m": "2022-09", "lab": "سبتمبر 2022", "v": 15.02, "lo": null, "hi": null, "f": 0}, {"m": "2022-10", "lab": "أكتوبر 2022", "v": 16.24, "lo": null, "hi": null, "f": 0}, {"m": "2022-11", "lab": "نوفمبر 2022", "v": 18.72, "lo": null, "hi": null, "f": 0}, {"m": "2022-12", "lab": "ديسمبر 2022", "v": 21.27, "lo": null, "hi": null, "f": 0}, {"m": "2023-01", "lab": "يناير 2023", "v": 25.83, "lo": null, "hi": null, "f": 0}, {"m": "2023-02", "lab": "فبراير 2023", "v": 31.93, "lo": null, "hi": null, "f": 0}, {"m": "2023-03", "lab": "مارس 2023", "v": 32.65, "lo": null, "hi": null, "f": 0}, {"m": "2023-04", "lab": "أبريل 2023", "v": 30.6, "lo": null, "hi": null, "f": 0}, {"m": "2023-05", "lab": "مايو 2023", "v": 32.75, "lo": null, "hi": null, "f": 0}, {"m": "2023-06", "lab": "يونيو 2023", "v": 35.71, "lo": null, "hi": null, "f": 0}, {"m": "2023-07", "lab": "يوليو 2023", "v": 36.46, "lo": null, "hi": null, "f": 0}, {"m": "2023-08", "lab": "أغسطس 2023", "v": 37.41, "lo": null, "hi": null, "f": 0}, {"m": "2023-09", "lab": "سبتمبر 2023", "v": 37.97, "lo": null, "hi": null, "f": 0}, {"m": "2023-10", "lab": "أكتوبر 2023", "v": 35.84, "lo": null, "hi": null, "f": 0}, {"m": "2023-11", "lab": "نوفمبر 2023", "v": 34.55, "lo": null, "hi": null, "f": 0}, {"m": "2023-12", "lab": "ديسمبر 2023", "v": 33.7, "lo": null, "hi": null, "f": 0}, {"m": "2024-01", "lab": "يناير 2024", "v": 29.8, "lo": null, "hi": null, "f": 0}, {"m": "2024-02", "lab": "فبراير 2024", "v": 35.71, "lo": null, "hi": null, "f": 0}, {"m": "2024-03", "lab": "مارس 2024", "v": 33.36, "lo": null, "hi": null, "f": 0}, {"m": "2024-04", "lab": "أبريل 2024", "v": 32.54, "lo": null, "hi": null, "f": 0}, {"m": "2024-05", "lab": "مايو 2024", "v": 28.15, "lo": null, "hi": null, "f": 0}, {"m": "2024-06", "lab": "يونيو 2024", "v": 27.51, "lo": null, "hi": null, "f": 0}, {"m": "2024-07", "lab": "يوليو 2024", "v": 25.67, "lo": null, "hi": null, "f": 0}, {"m": "2024-08", "lab": "أغسطس 2024", "v": 26.25, "lo": null, "hi": null, "f": 0}, {"m": "2024-09", "lab": "سبتمبر 2024", "v": 26.4, "lo": null, "hi": null, "f": 0}, {"m": "2024-10", "lab": "أكتوبر 2024", "v": 26.53, "lo": null, "hi": null, "f": 0}, {"m": "2024-11", "lab": "نوفمبر 2024", "v": 25.54, "lo": null, "hi": null, "f": 0}, {"m": "2024-12", "lab": "ديسمبر 2024", "v": 24.06, "lo": null, "hi": null, "f": 0}, {"m": "2025-01", "lab": "يناير 2025", "v": 23.95, "lo": null, "hi": null, "f": 0}, {"m": "2025-02", "lab": "فبراير 2025", "v": 12.84, "lo": null, "hi": null, "f": 0}, {"m": "2025-03", "lab": "مارس 2025", "v": 13.62, "lo": null, "hi": null, "f": 0}, {"m": "2025-04", "lab": "أبريل 2025", "v": 13.93, "lo": null, "hi": null, "f": 0}, {"m": "2025-05", "lab": "مايو 2025", "v": 16.84, "lo": null, "hi": null, "f": 0}, {"m": "2025-06", "lab": "يونيو 2025", "v": 14.89, "lo": null, "hi": null, "f": 0}, {"m": "2025-07", "lab": "يوليو 2025", "v": 13.85, "lo": null, "hi": null, "f": 0}, {"m": "2025-08", "lab": "أغسطس 2025", "v": 11.99, "lo": null, "hi": null, "f": 0}, {"m": "2025-09", "lab": "سبتمبر 2025", "v": 11.69, "lo": null, "hi": null, "f": 0}, {"m": "2025-10", "lab": "أكتوبر 2025", "v": 12.51, "lo": null, "hi": null, "f": 0}, {"m": "2025-11", "lab": "نوفمبر 2025", "v": 12.26, "lo": null, "hi": null, "f": 0}, {"m": "2025-12", "lab": "ديسمبر 2025", "v": 12.27, "lo": null, "hi": null, "f": 0}, {"m": "2026-01", "lab": "يناير 2026", "v": 11.89, "lo": null, "hi": null, "f": 0}, {"m": "2026-02", "lab": "فبراير 2026", "v": 13.44, "lo": null, "hi": null, "f": 0}, {"m": "2026-03", "lab": "مارس 2026", "v": 15.15, "lo": null, "hi": null, "f": 0}, {"m": "2026-04", "lab": "أبريل 2026", "v": 14.87, "lo": null, "hi": null, "f": 0}, {"m": "2026-05", "lab": "مايو 2026", "v": 14.62, "lo": null, "hi": null, "f": 0}, {"m": "2026-06", "lab": "يونيو 2026", "v": 14.31, "lo": null, "hi": null, "f": 0}, {"m": "2026-07", "lab": "يوليو 2026", "v": 14.88, "lo": null, "hi": null, "f": 0}, {"m": "2026-08", "lab": "أغسطس 2026", "v": 14.54, "lo": null, "hi": null, "f": 0}, {"m": "2026-09", "lab": "سبتمبر 2026", "v": 13.95, "lo": null, "hi": null, "f": 0}, {"m": "2026-10", "lab": "أكتوبر 2026", "v": 12.69, "lo": null, "hi": null, "f": 0}, {"m": "2026-11", "lab": "نوفمبر 2026", "v": 14.26, "lo": null, "hi": null, "f": 0}, {"m": "2026-12", "lab": "ديسمبر 2026", "v": 14.49, "lo": 12.36, "hi": 16.66, "f": 1}, {"m": "2027-01", "lab": "يناير 2027", "v": 14.74, "lo": 11.52, "hi": 18.05, "f": 1}, {"m": "2027-02", "lab": "فبراير 2027", "v": 15.25, "lo": 11.05, "hi": 19.61, "f": 1}, {"m": "2027-03", "lab": "مارس 2027", "v": 13.58, "lo": 8.53, "hi": 18.86, "f": 1}, {"m": "2027-04", "lab": "أبريل 2027", "v": 14.0, "lo": 8.06, "hi": 20.27, "f": 1}, {"m": "2027-05", "lab": "مايو 2027", "v": 13.43, "lo": 6.65, "hi": 20.63, "f": 1}], "last": 82, "def": 82, "peak": 44}</script>
 <script>(function(){
@@ -133,7 +142,22 @@ tfoot td:first-child{color:var(--mut)}
   var host=document.getElementById('chart'), wrap=document.getElementById('cw');
   var rd=document.getElementById('rd'), hint=document.getElementById('hint');
   var NS='http://www.w3.org/2000/svg';
-  var range=0, sel=D.def, geo=null, svg=null, drag=false;
+  var range=0, sel=D.def, geo=null, svg=null, drag=false, lang='ar';
+
+  var EN_M=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var T={
+    ar:{rangeLabel:'نطاق العرض',peak:'أعلى معدل',ci:'فاصل 80%: ',
+        chartAria:'المعدل السنوي للتضخم في مصر مع توقّع ستة أشهر',
+        title:'التضخم في مصر: تحليل وتوقّع — محمد فايز',
+        desc:'لوحة تحليل التضخم في مصر من الرقم القياسي الرسمي: المعدل السنوي، أعلى معدل، التراكم منذ 2019، ومساهمة المجموعات، وتوقّع ستة أشهر بخطأ مقيس.'},
+    en:{rangeLabel:'Display range',peak:'Peak',ci:'80% interval: ',
+        chartAria:'Annual inflation rate in Egypt with a six-month forecast',
+        title:'Inflation in Egypt: analysis and forecast — Mohamed Fayez',
+        desc:'Egypt inflation dashboard from the official consumer price index: the annual rate, the period high, the cumulative rise since 2019, group contributions, and a six-month forecast with measured error.'}
+  };
+  function t(k){ return T[lang][k]; }
+  function mLabel(p){ if(lang==='ar') return p.lab; return EN_M[+p.m.slice(5,7)-1]+' '+p.m.slice(0,4); }
+  function xLabel(p){ if(range===0) return p.m.slice(0,4); return mLabel(p); }
 
   function startI(){ var L=D.last; return range===0?0:(range===1?Math.max(0,L-35):Math.max(0,L-11)); }
   function nVis(){ return D.points.length-startI(); }
@@ -154,14 +178,14 @@ tfoot td:first-child{color:var(--mut)}
     var Y=function(v){ return y1-(v-lo)*(y1-y0)/(hi-lo); };
     geo={W:W,H:H,x0:x0,x1:x1,y0:y0,y1:y1,hi:hi,n:n,s0:s0};
 
-    var s=el('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':'المعدل السنوي للتضخم في مصر مع توقّع ستة أشهر'});
+    var s=el('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':t('chartAria')});
     host.innerHTML=''; host.appendChild(s);
     var g=el('g',{}); s.appendChild(g);
     // grid + y labels
     for(var v=0;v<=hi;v+=ystep){(function(v){
       g.appendChild(el('line',{x1:x0,y1:Y(v),x2:x1,y2:Y(v),stroke:'#ecece7','stroke-width':1}));
-      var t=el('text',{x:x0-8,y:Y(v)+4,'text-anchor':'end',fill:'#8a99a4','font-size':mob?11:12,'font-family':'inherit'});
-      t.textContent=v+'%'; g.appendChild(t);})(v);}
+      var tx=el('text',{x:x0-8,y:Y(v)+4,'text-anchor':'end',fill:'#8a99a4','font-size':mob?11:12,'font-family':'inherit'});
+      tx.textContent=v+'%'; g.appendChild(tx);})(v);}
     var pts=D.points.slice(s0);
     // band
     var band='';
@@ -188,31 +212,35 @@ tfoot td:first-child{color:var(--mut)}
     if(D.peak>=s0){
       var pi=D.peak-s0;
       g.appendChild(el('circle',{cx:X(pi),cy:Y(pts[pi].v),r:3.6,fill:'#0f766e',stroke:'#fff','stroke-width':2}));
-      var tx=Math.min(Math.max(X(pi),x0+70),x1-70);
-      var an=el('text',{x:tx,y:Y(pts[pi].v)-14,'text-anchor':'middle',fill:'#4a5b68','font-size':mob?11:12.5,'font-weight':600,'font-family':'inherit'});
-      an.textContent='أعلى معدل '+fmt(pts[pi].v,2)+'% — '+pts[pi].lab; g.appendChild(an); s.__ann=an;
+      var an=el('text',{x:X(pi),y:Y(pts[pi].v)-14,'text-anchor':'middle',fill:'#4a5b68','font-size':mob?11:12.5,'font-weight':600,'font-family':'inherit'});
+      an.textContent=t('peak')+' '+fmt(pts[pi].v,2)+'% — '+mLabel(pts[pi]); g.appendChild(an);
+      var aw=0; try{ aw=an.getComputedTextLength(); }catch(e){}
+      if(!aw) aw=140;
+      var lo2=x0+aw/2+2, hi2=Math.max(lo2,x1-aw/2-2);
+      an.setAttribute('x',Math.min(Math.max(X(pi),lo2),hi2));
+      s.__ann=an;
     }
     // x labels: no duplicates, minimum gap
     var boxes=[];
-    function put(i,force){
+    function put(i){
       var xx=X(i);
-      var t=el('text',{'class':'xl',x:xx,y:H-pad.b+18,'text-anchor':'middle',fill:'#8a99a4','font-size':mob?10.5:12,'font-family':'inherit'});
-      t.textContent=(range===0)?pts[i].m.slice(0,4):pts[i].lab;
-      g.appendChild(t);
-      var w=42; try{ w=t.getComputedTextLength(); }catch(e){}
+      var tx=el('text',{'class':'xl',x:xx,y:H-pad.b+18,'text-anchor':'middle',fill:'#8a99a4','font-size':mob?10.5:12,'font-family':'inherit'});
+      tx.textContent=xLabel(pts[i]);
+      g.appendChild(tx);
+      var w=42; try{ w=tx.getComputedTextLength(); }catch(e){}
       var xa=Math.min(Math.max(xx,2+w/2),Math.max(2+w/2,W-2-w/2));
-      t.setAttribute('x',xa);
+      tx.setAttribute('x',xa);
       var l=xa-w/2, r=xa+w/2+4;
-      var txt=t.textContent;
-      for(var k=0;k<boxes.length;k++){ if(boxes[k][2]===txt||!(r<boxes[k][0]-13||l>boxes[k][1]+13)){ t.parentNode.removeChild(t); return false; } }
+      var txt=tx.textContent;
+      for(var k=0;k<boxes.length;k++){ if(boxes[k][2]===txt||!(r<boxes[k][0]-13||l>boxes[k][1]+13)){ tx.parentNode.removeChild(tx); return false; } }
       boxes.push([l,r,txt]); return true;
     }
-    put(0,true); put(pts.length-1,true);
+    put(0); put(pts.length-1);
     for(var i=1;i<pts.length-1;i++){
       var isJan=pts[i].m.slice(5)==='01';
       var show=(range===2)?(i%3===0):isJan;
       if(!show) continue;
-      put(i,false);
+      put(i);
     }
     // cursor layer
     var cur=el('g',{id:'cursor','pointer-events':'none'});
@@ -237,8 +265,8 @@ tfoot td:first-child{color:var(--mut)}
     c.dt.setAttribute('cx',cx); c.dt.setAttribute('cy',cy);
     if(p.f&&p.lo!=null){ c.bl.setAttribute('x1',cx); c.bl.setAttribute('y1',Y(p.lo)); c.bl.setAttribute('x2',cx); c.bl.setAttribute('y2',Y(p.hi)); c.bl.setAttribute('opacity',1); }
     else c.bl.setAttribute('opacity',0);
-    var h='<span class="m">'+p.lab+'</span><span class="v"><bdi dir="ltr">'+fmt(p.v)+'%</bdi></span>';
-    if(p.f&&p.lo!=null) h+='<span class="b">فاصل 80%: <bdi dir="ltr">'+fmt(p.lo)+' – '+fmt(p.hi)+'%</bdi></span>';
+    var h='<span class="m">'+mLabel(p)+'</span><span class="v"><bdi dir="ltr">'+fmt(p.v)+'%</bdi></span>';
+    if(p.f&&p.lo!=null) h+='<span class="b">'+t('ci')+'<bdi dir="ltr">'+fmt(p.lo)+' – '+fmt(p.hi)+'%</bdi></span>';
     rd.innerHTML=h; rd.hidden=false; hint.hidden=false;
     place(cx,cy);
   }
@@ -287,6 +315,22 @@ tfoot td:first-child{color:var(--mut)}
       render();
     });
   });
+
+  function setLang(l){
+    lang=l;
+    var d=document.documentElement;
+    d.setAttribute('lang',l);
+    d.setAttribute('dir',l==='ar'?'rtl':'ltr');
+    document.title=t('title');
+    var md=document.querySelector('meta[name="description"]'); if(md) md.setAttribute('content',t('desc'));
+    var sg=document.querySelector('.seg'); if(sg) sg.setAttribute('aria-label',t('rangeLabel'));
+    ['langTop','langFoot'].forEach(function(id){var b=document.getElementById(id); if(!b) return;
+      b.setAttribute('aria-pressed', l==='en'?'true':'false');
+      b.setAttribute('aria-label', l==='ar'?'Switch to English':'التبديل إلى العربية');});
+    render();
+  }
+  ['langTop','langFoot'].forEach(function(id){var b=document.getElementById(id);
+    if(b) b.addEventListener('click',function(){ setLang(lang==='ar'?'en':'ar'); });});
 
   render();
 })();
